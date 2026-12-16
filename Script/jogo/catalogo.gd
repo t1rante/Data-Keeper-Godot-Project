@@ -1,11 +1,11 @@
 extends RefCounted
 ## Catálogo da loja do computador (dados/catalogo.json): skins, móveis e
-## decorações da casa. Cada item: {"id", "tipo", "lugar", "nome", "preco" (R$),
+## decorações do quarto e coisas para o escritório. Cada item: {"id", "tipo", "lugar", "nome", "preco" (R$),
 ## "descricao", "cor" ou "cores"}. Só um item equipado por lugar (jogo.gd).
 
 const CAMINHO := "res://dados/catalogo.json"
-const TIPOS := ["skin", "movel", "decoracao"]
-const NOME_DO_TIPO := {"skin": "Skins", "movel": "Móveis", "decoracao": "Decoração"}
+const TIPOS := ["skin", "movel", "decoracao", "escritorio"]
+const NOME_DO_TIPO := {"skin": "Skins", "movel": "Móveis", "decoracao": "Decoração", "escritorio": "Escritório"}
 
 static var _itens := []
 

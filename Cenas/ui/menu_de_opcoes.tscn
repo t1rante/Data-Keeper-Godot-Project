@@ -2,56 +2,64 @@
 
 [ext_resource type="Script" path="res://Script/telas/menu_de_opcoes.gd" id="1_menu"]
 [ext_resource type="Script" path="res://Script/telas/texto_adesivo.gd" id="2_adesivo"]
-[ext_resource type="FontFile" path="res://assets/04b_19/04B_19__.TTF" id="3_04b"]
+[ext_resource type="FontFile" path="res://assets/fontes/04B_19.ttf" id="3_04b"]
 
 [sub_resource type="StyleBoxFlat" id="Painel"]
-content_margin_left = 28.0
-content_margin_top = 22.0
-content_margin_right = 28.0
-content_margin_bottom = 24.0
+content_margin_left = 47
+content_margin_top = 37
+content_margin_right = 47
+content_margin_bottom = 40
 bg_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 8
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 14
 border_color = Color(0.3150174, 0.44430792, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_normal"]
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
 bg_color = Color(0.16, 0.12, 0.36, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_hover"]
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
 bg_color = Color(0.3150174, 0.44430792, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_apertado"]
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
 bg_color = Color(0.2, 0.3, 0.8, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [node name="MenuDeOpcoes" type="CanvasLayer"]
 layer = 20
@@ -71,17 +79,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -220.0
-offset_right = 200.0
-offset_bottom = 220.0
+offset_left = -333
+offset_top = -367
+offset_right = 333
+offset_bottom = 367
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Painel")
 
 [node name="Coluna" type="VBoxContainer" parent="Painel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 23
 
 [node name="Titulo" type="Control" parent="Painel/Coluna"]
 layout_mode = 2
@@ -89,7 +97,7 @@ size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("2_adesivo")
 texto = "PAUSA"
-tamanho_da_fonte = 40
+tamanho_da_fonte = 68
 
 [node name="Continuar" type="Button" parent="Painel/Coluna"]
 unique_name_in_owner = true
@@ -101,7 +109,7 @@ theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 theme_override_styles/pressed = SubResource("Botao_apertado")
@@ -117,7 +125,7 @@ theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 theme_override_styles/pressed = SubResource("Botao_apertado")
@@ -133,7 +141,7 @@ theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 theme_override_styles/pressed = SubResource("Botao_apertado")
@@ -149,7 +157,7 @@ theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 theme_override_styles/pressed = SubResource("Botao_apertado")
@@ -159,7 +167,7 @@ text = "SAIR PARA O MENU"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.88, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 24
 text = "Arquivo"
 horizontal_alignment = 1
 autowrap_mode = 3

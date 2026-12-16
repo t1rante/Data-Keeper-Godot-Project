@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Personal rightmost
+Personal: E aí, tudo em cima? Sou o dono da Academia Fôlego. Bora organizar esse cadastro, que hoje está tudo numa planilha que só eu entendo.
+Personal: Preciso guardar os alunos e os planos que cada um assina.
+label perguntas_da_academia
+- Que dados vocês guardam de cada aluno? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Personal: A matrícula, que está na carteirinha. O nome, o endereço, o telefone e a data de nascimento.
+	jump perguntas_da_academia
+- O endereço é uma coisa só ou precisa separar? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Personal: Separa! Eu mando panfleto por bairro, então quero a rua, o bairro e a cidade, cada um no seu lugar.
+	jump perguntas_da_academia
+- Cada aluno tem um telefone só? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Personal: Que nada. Tem aluno com três\: o dele, o do trabalho e o da mãe, que é quem atende de verdade.
+	jump perguntas_da_academia
+- Precisa guardar a idade do aluno? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Personal: Preciso saber a idade, sim. Mas não quero ninguém digitando idade\: ela muda todo ano! Tem que sair da data de nascimento.
+	jump perguntas_da_academia
+- Como funcionam os planos? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Personal: Tem o mensal, o trimestral e o anual. Cada plano tem um código, o nome e a mensalidade. Cada aluno está num plano só, e cada plano tem um monte de alunos. Aluno sem plano não existe, mas o anual acabou de sair e ninguém assinou ainda.
+	jump perguntas_da_academia
+- Beleza, já dá pra começar.
+Personal: Show! Quero esse sistema rodando antes do verão, que é quando todo mundo lembra que academia existe.

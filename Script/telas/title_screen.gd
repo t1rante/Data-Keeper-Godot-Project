@@ -3,8 +3,9 @@ extends Control
 
 ## START abre a escolha de arquivo (novo jogo ou continuar um save); OPCOES e
 ## CREDITOS abrem as configurações e os créditos por cima do título.
-const PRIMEIRA_CENA := "res://Cenas/telas/escolha_de_arquivo.tscn"
+const PRIMEIRA_CENA := "res://Cenas/telas/escolha_de_modo.tscn"  # menu dos modos
 const CONFIGURACOES = preload("res://Cenas/telas/configuracoes.tscn")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const CREDITOS = preload("res://Cenas/telas/creditos.tscn")
 const Configuracoes = preload("res://Script/jogo/configuracoes.gd")
 const Musica = preload("res://Script/jogo/musica.gd")
@@ -12,6 +13,7 @@ const Sons = preload("res://Script/jogo/sons.gd")
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	Configuracoes.carregar()  # volumes gravados valem desde a abertura do jogo
 	Musica.tocar(Musica.MENU)
 	Sons.instalar()  # tlin nos botões do jogo todo

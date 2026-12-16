@@ -22,6 +22,8 @@ const Musica = preload("res://Script/jogo/musica.gd")
 
 const CENA_TITULO := "res://Cenas/telas/title_screen.tscn"
 const CENA_ARQUIVOS := "res://Cenas/telas/escolha_de_arquivo.tscn"
+## O menu do START: história principal, MER livre ou modo infinito (em breve).
+const CENA_MODOS := "res://Cenas/telas/escolha_de_modo.tscn"
 const CENA_HOME := "res://Cenas/home/home.tscn"
 const CENA_CAMINHO := "res://Cenas/caminho/casa.tscn"
 const CENA_QUADRO := "res://Cenas/quadro/quadro.tscn"

@@ -12,7 +12,58 @@ extends RefCounted
 
 const PASTA := "res://fases/"
 ## Ordem dos dias: no dia 1 vem o primeiro cliente, e assim por diante.
-const ORDEM := ["loja_de_roupa", "biblioteca", "clinica"]
+## As fases dos dias 1 a 13 ensinam os elementos do MER, um por vez; as dos dias
+## 14 a 17 são de prática, misturando o que foi ensinado (sem conceito novo).
+##   1 loja de roupas .... entidade, atributo, chave, relacionamento e máximo (1, N)
+##   2 biblioteca ........ N para N e atributo de relacionamento
+##   3 condomínio ........ mínimo da cardinalidade (participação) e 1 para 1
+##   4 academia .......... atributo composto, multivalorado e derivado
+##   5 pet shop .......... entidade fraca, relacionamento identificador e chave parcial
+##   6 startup ........... autorrelacionamento e papéis
+##   7 autoescola ........ relacionamento ternário
+##   8 imobiliária ....... especialização total e exclusiva (disjunta)
+##   9 escola de dança ... especialização parcial e compartilhada (sobreposta)
+##  10 oficina ........... união (categoria)
+##  11 produtora ......... agregação identificada pelas entidades
+##  12 congresso ......... agregação com chave própria (C)
+##  13 locadora .......... agregação com chave das entidades + atributo (P)
+##  14 clínica ........... prática: entidade ou relacionamento
+##  15 hotel ............. prática: N:N, mínimo, composto, multivalorado, derivado
+##  16 hospital .......... prática: especialização, autorrelacionamento, entidade fraca
+##  17 transportadora .... prática: ternário, agregação e união
+const ORDEM := ["loja_de_roupa", "biblioteca", "condominio", "academia", "pet_shop", "startup", "autoescola",
+		"imobiliaria", "escola_de_danca", "oficina", "produtora", "congresso", "locadora",
+		"clinica", "hotel", "hospital", "transportadora"]
+
+## Post-its de conceito que ainda não foi ensinado ficam travados no quadro até a
+## fase que ensina o conceito. Os que não estão aqui valem desde o dia 1.
+const BLOCO_ENSINADO_EM := {
+	"especializacoes": "imobiliaria",
+	"unioes": "oficina",
+	"agregacoes": "produtora",
+}
+## Conceitos que não são post-it, mas também só aparecem nas dicas do quadro a
+## partir do dia em que a Ana os ensina (quadro.gd, DICAS).
+const CONCEITO_ENSINADO_EM := {
+	"minimo": "condominio",
+	"atributos_especiais": "academia",
+	"fraca": "pet_shop",
+	"papel": "startup",
+	"chave_da_agregacao": "locadora",
+}
+
+
+## O post-it desse tipo de bloco (ou o conceito, de CONCEITO_ENSINADO_EM) já pode
+## ser usado na fase `id`? Fase fora da ordem (um teste no editor, por exemplo)
+## libera tudo.
+static func bloco_liberado(tipo: String, id: String) -> bool:
+	var atual := ORDEM.find(id)
+	return atual < 0 or atual >= dia_que_ensina(tipo) - 1
+
+
+## Dia (1, 2, 3...) em que o conceito do bloco é ensinado.
+static func dia_que_ensina(tipo: String) -> int:
+	return ORDEM.find(BLOCO_ENSINADO_EM.get(tipo, CONCEITO_ENSINADO_EM.get(tipo, ORDEM[0]))) + 1
 
 
 static func existe(id: String) -> bool:

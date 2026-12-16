@@ -1,9 +1,9 @@
 @tool
 extends Control
-## Texto no estilo do logo da tela de título (assets/logo_data_keepers.png, que copia o
-## estilo do logo antigo "BANCO de DADOS", assets/Jogo de Banco de Dados.png):
+## Texto no estilo do logo da tela de título (assets/interface/titulo/logo_data_keepers.png, que copia o
+## estilo do logo antigo "BANCO de DADOS", _antigo/assets_sem_uso/Jogo de Banco de Dados.png):
 
-const FONTE := preload("res://assets/04b_19/04B_19__.TTF")
+const FONTE := preload("res://assets/fontes/04B_19.ttf")
 const DEGRADE := """
 shader_type canvas_item;
 uniform vec4 cor_de_cima : source_color;
@@ -21,13 +21,13 @@ void fragment() {
 	COLOR.rgb *= mix(cor_de_cima.rgb, cor_de_baixo.rgb, clamp((y - topo) / altura, 0.0, 1.0));
 }
 """
-const CONTORNO := 6
+const CONTORNO := 10
 
 @export var texto := "TEXTO":
 	set(valor):
 		texto = valor
 		_montar()
-@export var tamanho_da_fonte := 48:
+@export var tamanho_da_fonte := 80:
 	set(valor):
 		tamanho_da_fonte = valor
 		_montar()
@@ -40,12 +40,12 @@ const CONTORNO := 6
 		cor_de_baixo = valor
 		_montar()
 ## Deslocamento da sombra preta.
-@export var sombra := Vector2(4, 6):
+@export var sombra := Vector2(6, 10):
 	set(valor):
 		sombra = valor
 		_montar()
 ## Largura da borda branca do adesivo.
-@export var borda := 8:
+@export var borda := 14:
 	set(valor):
 		borda = valor
 		_montar()

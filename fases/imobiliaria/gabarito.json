@@ -1,0 +1,94 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Imobiliária",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/imobiliaria/conversa.dtl (primeira fase de especialização). Casa e apartamento são tipos de imóvel: o comum (código, endereço, valor) fica no imóvel e cada tipo guarda o seu. Total (t): todo imóvel é casa ou apartamento. Exclusiva (x), ou disjunta: nenhum é os dois. As filhas herdam a chave do imóvel. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "corretor",
+				"atributos": [
+					{
+						"nome": "CRECI",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada corretor; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "imóvel",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada imóvel; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "endereço"
+					},
+					{
+						"nome": "valor"
+					}
+				]
+			},
+			{
+				"nome": "casa",
+				"atributos": [
+					{
+						"nome": "tamanho do quintal"
+					}
+				]
+			},
+			{
+				"nome": "apartamento",
+				"atributos": [
+					{
+						"nome": "andar"
+					},
+					{
+						"nome": "valor do condomínio"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "anuncia",
+				"sinonimos": [
+					"divulga"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "corretor",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "imóvel",
+					"cardinalidade": "(0,N)"
+				}
+			}
+		],
+		"especializacoes": [
+			{
+				"entidadePai": {
+					"nome": "imóvel"
+				},
+				"entidadesFilhas": [
+					{
+						"nome": "casa"
+					},
+					{
+						"nome": "apartamento"
+					}
+				],
+				"total": true,
+				"exclusiva": true,
+				"descricao": "Total (t): só tem casa e apartamento. Exclusiva (x), ou disjunta: um imóvel não é os dois."
+			}
+		]
+	}
+}

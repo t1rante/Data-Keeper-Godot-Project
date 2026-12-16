@@ -1,0 +1,37 @@
+{
+	"problema": "Imobiliária",
+	"descricao": "Banco de palavras da conversa fases/imobiliaria/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"código",
+		"CRECI"
+	],
+	"palavras": [
+		"corretor",
+		"imóvel",
+		"casa",
+		"apartamento",
+		"anuncia",
+		"divulga",
+		"nome",
+		"endereço",
+		"valor",
+		"tamanho do quintal",
+		"andar",
+		"valor do condomínio"
+	],
+	"extras": [
+		"telefone",
+		"quartos",
+		"área"
+	],
+	"distratores": [
+		"imobiliária",
+		"contrato",
+		"placa",
+		"vitrine",
+		"visita",
+		"cliente"
+	]
+}

@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Professora_de_danca rightmost
+Professora_de_danca: Olá! Cinco, seis, sete, oito... desculpa, é mania. Sou a dona da Escola de Dança Passo Certo.
+Professora_de_danca: Preciso organizar quem é aluno, quem é professor e as turmas. Hoje está tudo misturado numa lista só.
+label perguntas_da_danca
+- Que dados vocês guardam de todo mundo? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Professora_de_danca: De qualquer pessoa\: o CPF, o nome e o telefone. Seja aluno ou professor, isso todo mundo tem.
+	jump perguntas_da_danca
+- E o que muda entre aluno e professor? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Professora_de_danca: Do aluno eu guardo o nível\: iniciante, intermediário ou avançado. Do professor, o salário. Aluno não tem salário, infelizmente pra eles.
+	jump perguntas_da_danca
+- Alguém pode ser aluno e professor ao mesmo tempo? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Professora_de_danca: Pode! A Bia dá aula de samba e faz aula de tango comigo. Ela é as duas coisas.
+	jump perguntas_da_danca
+- Tem gente no cadastro que não é aluno nem professor? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Professora_de_danca: Tem, sim! Quem faz só a aula experimental fica no cadastro, mas ainda não é aluno nem professor. Muita gente fica só na experimental.
+	jump perguntas_da_danca
+- Como funcionam as turmas? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Professora_de_danca: Cada turma tem um código, o estilo e o horário. Um professor ministra várias turmas, mas cada turma tem um professor só. Turma sem professor não abre, e professor sem turma não fica aqui. E o aluno frequenta várias turmas, cada uma com vários alunos.
+	jump perguntas_da_danca
+- Já dá pra montar.
+Professora_de_danca: Maravilha! E um, e dois, e vai!

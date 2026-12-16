@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: E aí, {nome}! Hoje é escola de dança. Se rolar aula grátis, eu vou.
+Ana: Eu vou pra ver você dançando. E filmar.
+Bruno: Pode filmar! Eu danço forró desde criança.
+Ana: Na festa da firma você dançou forró numa música do Metallica.
+Bruno: E ninguém esqueceu. Isso se chama presença de palco.
+- Eu quero ver esse vídeo.
+	Ana: Te mando. Tenho em três ângulos.
+- Bruno, você é corajoso.
+	Bruno: Coragem é tudo, mermão.
+Ana: Ah, e o triângulo de ontem volta hoje. Não vai no automático.
+leave Ana
+leave Bruno

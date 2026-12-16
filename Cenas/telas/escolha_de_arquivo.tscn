@@ -2,29 +2,33 @@
 
 [ext_resource type="Script" path="res://Script/telas/escolha_de_arquivo.gd" id="1_escolha"]
 [ext_resource type="Script" path="res://Script/telas/texto_adesivo.gd" id="2_adesivo"]
-[ext_resource type="FontFile" path="res://assets/04b_19/04B_19__.TTF" id="3_04b"]
+[ext_resource type="FontFile" path="res://assets/fontes/04B_19.ttf" id="3_04b"]
 
 [sub_resource type="StyleBoxFlat" id="Botao_normal"]
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
 bg_color = Color(0.066763654, 0.029276408, 0.1771138, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_hover"]
-content_margin_left = 22.0
-content_margin_top = 12.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
 bg_color = Color(0.3150174, 0.44430792, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [node name="EscolhaDeArquivo" type="Control"]
 layout_mode = 3
@@ -47,52 +51,52 @@ color = Color(0.4862745, 0.60784316, 1, 1)
 [node name="Titulo" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 40.0
-offset_top = 20.0
-offset_right = 460.0
-offset_bottom = 100.0
+offset_left = 67
+offset_top = 33
+offset_right = 767
+offset_bottom = 167
 mouse_filter = 2
 script = ExtResource("2_adesivo")
 texto = "ARQUIVOS"
-tamanho_da_fonte = 50
+tamanho_da_fonte = 84
 
 [node name="Subtitulo" type="Label" parent="."]
 layout_mode = 0
-offset_left = 470.0
-offset_top = 44.0
-offset_right = 1112.0
-offset_bottom = 80.0
+offset_left = 783
+offset_top = 73
+offset_right = 1853
+offset_bottom = 133
 theme_override_colors/font_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 32
 text = "ESCOLHA ONDE O SEU JOGO FICA SALVO"
 vertical_alignment = 1
 
 [node name="Arquivos" type="GridContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 118.0
-offset_right = 1104.0
-offset_bottom = 560.0
-theme_override_constants/h_separation = 24
-theme_override_constants/v_separation = 24
+offset_left = 80
+offset_top = 197
+offset_right = 1840
+offset_bottom = 933
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 40
 columns = 2
 
 [node name="Voltar" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 584.0
-offset_right = 220.0
-offset_bottom = 630.0
-tooltip_text = "Voltar à tela de título (Esc)"
+offset_left = 80
+offset_top = 973
+offset_right = 367
+offset_bottom = 1050
+tooltip_text = "Voltar à escolha do modo (Esc)"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 text = "VOLTAR"
@@ -100,10 +104,10 @@ text = "VOLTAR"
 [node name="Aviso" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
-offset_top = 584.0
-offset_right = 1104.0
-offset_bottom = 630.0
+offset_left = 400
+offset_top = 973
+offset_right = 1840
+offset_bottom = 1050
 theme_override_colors/font_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 24
 vertical_alignment = 1

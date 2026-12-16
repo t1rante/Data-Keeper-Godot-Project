@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: E aí, {nome}! Hoje é congresso de tecnologia. Se tiver coffee break, eu tô dentro.
+Ana: Congresso. Duzentas pessoas falando "inteligência artificial" por minuto.
+Bruno: Eu fui num ano passado. Ganhei uma caneca, dois adesivos e um boné.
+Ana: E aprendeu o quê?
+Bruno: ...Que o café acaba às nove.
+- Melhor resumo de congresso que já ouvi.
+	Bruno: Né? Conteúdo de qualidade.
+- Eu quero o boné.
+	Bruno: O boné é meu. Tem o meu nome. Escrito por mim.
+leave Ana
+leave Bruno

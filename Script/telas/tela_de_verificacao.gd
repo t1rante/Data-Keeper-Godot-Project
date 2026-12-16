@@ -6,7 +6,7 @@ extends CanvasLayer
 ## Visual do menu inicial (Cenas/telas/title_screen.tscn): fundo azul, botões
 ## azul-marinho com a fonte 04B_19, títulos no estilo do logo (texto_adesivo.gd)
 ## e as cores dos post-its. A fonte 04B_19 não tem acentos e a Pixeled não tem
-## todos; o texto corrido usa a fonte padrão.
+## todos; o texto corrido usa a fonte do tema (Pixelify Sans, pixel, com acentos).
 ##
 ## Uso (quadro.gd): instanciar, add_child e chamar mostrar() com o
 ## resultado de verificador.gd e o pagamento que o cliente faria por ele.
@@ -20,6 +20,7 @@ signal voltar
 signal entregar
 
 const Verificador = preload("res://Script/correcao/verificador.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Configuracoes = preload("res://Script/jogo/configuracoes.gd")
 
 const AZUL_DO_FUNDO := Color("7c9bff")
@@ -37,6 +38,7 @@ var _barras := []
 
 
 func _ready():
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	%Fundo.draw.connect(_desenhar_faixas)
 	%Voltar.pressed.connect(voltar.emit)
 	%Entregar.pressed.connect(entregar.emit)
@@ -108,19 +110,19 @@ func _montar_partes(categorias: Dictionary) -> void:
 			continue
 		var placar: Dictionary = categorias[categoria]
 		var linha := HBoxContainer.new()
-		linha.add_theme_constant_override("separation", 12)
+		linha.add_theme_constant_override("separation", 20)
 
 		var nome := Label.new()
 		nome.text = categoria
-		nome.custom_minimum_size.x = 140
+		nome.custom_minimum_size.x = 233
 		nome.add_theme_color_override("font_color", MARINHO)
-		nome.add_theme_font_size_override("font_size", 15)
+		nome.add_theme_font_size_override("font_size", 24)
 		linha.add_child(nome)
 
 		var barra := Barra.new()
 		_barras.append(barra)
 		var valor := Label.new()
-		valor.add_theme_font_size_override("font_size", 15)
+		valor.add_theme_font_size_override("font_size", 24)
 		valor.add_theme_color_override("font_color", MARINHO)
 		if categoria in SO_PENALIDADE or placar.total <= 0.0:
 			barra.penalidade = placar.penalidade
@@ -175,7 +177,7 @@ static func _escapar(texto: String) -> String:
 ## Faixas xadrez em cima e embaixo, como a dobra pixelada dos post-its.
 func _desenhar_faixas() -> void:
 	var fundo: ColorRect = %Fundo
-	var lado := 8.0
+	var lado := 16.0  # meio tile de 32
 	var colunas := int(ceil(fundo.size.x / lado))
 	for linha in 2:
 		for coluna in colunas:
@@ -189,15 +191,15 @@ func _desenhar_faixas() -> void:
 ## quadradinho rosa por ponto perdido.
 class Barra extends Control:
 	const QUADRADOS := 16
-	const LADO := 10.0
-	const ESPACO := 2.0
+	const LADO := 16.0
+	const ESPACO := 4.0
 
 	var fracao := 0.0
 	var penalidade := 0.0
 	var _visivel := 0.0  # quanto da barra já apareceu (animação)
 
 	func _init():
-		custom_minimum_size = Vector2(QUADRADOS * (LADO + ESPACO), LADO + 4)
+		custom_minimum_size = Vector2(QUADRADOS * (LADO + ESPACO), LADO + 6)
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	func encher(atraso: float) -> void:
@@ -220,9 +222,9 @@ class Barra extends Control:
 			cor = CIANO if fracao >= 0.999 else (AMARELO if fracao > 0.0 else ROSA)
 		var mostrados := int(ceil(_visivel * QUADRADOS))
 		for i in QUADRADOS:
-			var quadrado := Rect2(i * (LADO + ESPACO), 2, LADO, LADO)
+			var quadrado := Rect2(i * (LADO + ESPACO), 4, LADO, LADO)
 			var vazio := Color(MARINHO, 0.18)
 			draw_rect(quadrado, cor if i < cheios and i < mostrados else vazio)
 			if i < cheios and i < mostrados:
 				# Sombra de 2 px embaixo, como nos post-its.
-				draw_rect(Rect2(quadrado.position + Vector2(0, LADO - 2), Vector2(LADO, 2)), cor.darkened(0.25))
+				draw_rect(Rect2(quadrado.position + Vector2(0, LADO - 4), Vector2(LADO, 4)), cor.darkened(0.25))

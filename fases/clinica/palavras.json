@@ -2,6 +2,11 @@
 	"problema": "Clínica",
 	"descricao": "Banco de palavras da conversa fases/clinica/conversa.dtl. O gabarito é o gabarito.json desta mesma pasta.",
 	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"CRM"
+	],
 	"palavras": [
 		"paciente",
 		"médico",
@@ -19,8 +24,6 @@
 	],
 	"extras": [
 		"nome",
-		"CPF",
-		"CRM",
 		"telefone"
 	],
 	"distratores": [

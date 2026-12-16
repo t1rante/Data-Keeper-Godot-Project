@@ -12,14 +12,14 @@
 },
 &"default_portrait": "Default",
 &"description": "",
-&"display_name": "Loja De Roupa",
+&"display_name": "Dona da loja",
 &"mirror": false,
 &"nicknames": ["Cliente"],
 &"offset": Vector2(0, 0),
 &"portraits": {
 "Default": {
 "export_overrides": {
-"image": "\"res://Sprites/Personagens/Loja_de_roupa.png\""
+"image": "\"res://assets/personagens/retratos/Loja_de_roupa.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

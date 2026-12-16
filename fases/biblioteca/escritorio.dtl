@@ -1,4 +1,4 @@
-[background arg="res://Sprites/Fundo/Escritorio_dentro2.png" fade="0.0"]
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
 join Bruno leftmost
 join Ana rightmost
 Bruno: Bom dia, {nome}! Ontem foi sinistro, hein? Primeiro cliente e já mandou bem!
@@ -9,10 +9,9 @@ Ana: Tô brincando. Ficou aceitável. É o maior elogio que eu faço.
 	Ana: Não se acostuma.
 - Aceitável? Ficou ótimo!
 	Ana: A autoestima tá em dia. Bom pra você.
-Bruno: Hoje é um bibliotecário. Gente boa, mas fala que nem livro: enrola, enrola...
-Bruno: Fica esperto: quando ele falar de alguma coisa, pergunta quantos de cada um podem ir juntos. Isso muda o modelo todo.
-Ana: E quando falar de data, pergunta de quem é a data. Data não brota do nada.
-Bruno: Olha ela ajudando! Tô emocionado.
-Ana: Foi sem querer. Não vai acontecer de novo.
+Bruno: Hoje é o bibliotecário da biblioteca do bairro. Fala baixinho, então chega perto.
+Ana: Ele me multou em 2019. Livro atrasado, três dias. Eu lembro de cada um.
+Bruno: Ana, você ainda tá chateada com isso?
+Ana: Eu não tô chateada. Eu tô registrando.
 leave Ana
 leave Bruno

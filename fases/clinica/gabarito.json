@@ -2,7 +2,7 @@
 	"diagrama": {
 		"nome": "Modelo Entidade-Relacionamento - Clínica",
 		"versao": "1.0",
-		"descricao": "Gabarito do diálogo fases/clinica/conversa.dtl: pacientes, médicos, consultas e especialidades; um médico atende vários pacientes e um paciente faz várias consultas; a consulta tem data, horário e diagnóstico. Atributos opcionais não valem ponto nem descontam.",
+		"descricao": "Gabarito do diálogo fases/clinica/conversa.dtl: pacientes, médicos, consultas e especialidades; um médico atende vários pacientes e um paciente faz várias consultas; a consulta tem data, horário e diagnóstico. Atributos opcionais não valem ponto nem descontam. Toda entidade precisa de chave (o corretor aceita qualquer uma que não dê para provar que se repete; ver COMO_ESCREVER_GABARITOS.md). A consulta como relacionamento (N:N) não vale: o paciente volta ao mesmo médico, e um relacionamento guarda cada par uma vez só (regra da locadora, dia 13). Valem a consulta como entidade, como agregação com P ou como entidade fraca, e a especialidade como entidade ou como atributo do médico.",
 		"entidades": [
 			{
 				"nome": "paciente",
@@ -13,7 +13,8 @@
 					},
 					{
 						"nome": "CPF",
-						"opcional": true
+						"opcional": true,
+						"chavePrimaria": true
 					},
 					{
 						"nome": "telefone",
@@ -31,7 +32,8 @@
 					},
 					{
 						"nome": "CRM",
-						"opcional": true
+						"opcional": true,
+						"chavePrimaria": true
 					}
 				],
 				"id": "2"
@@ -56,7 +58,8 @@
 				"atributos": [
 					{
 						"nome": "nome",
-						"opcional": true
+						"opcional": true,
+						"chavePrimaria": true
 					}
 				],
 				"id": "4"
@@ -119,8 +122,8 @@
 	},
 	"alternativas": [
 		{
-			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como relacionamento)",
-			"descricao": "Também certo: a consulta vira o relacionamento N:M entre médico e paciente, com data, horário e diagnóstico.",
+			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como entidade) + especialidade como atributo",
+			"descricao": "Gabarito do diálogo fases/clinica/conversa.dtl: pacientes, médicos, consultas e especialidades; um médico atende vários pacientes e um paciente faz várias consultas; a consulta tem data, horário e diagnóstico. Atributos opcionais não valem ponto nem descontam. Toda entidade precisa de chave (o corretor aceita qualquer uma que não dê para provar que se repete; ver COMO_ESCREVER_GABARITOS.md).",
 			"entidades": [
 				{
 					"nome": "paciente",
@@ -131,13 +134,15 @@
 						},
 						{
 							"nome": "CPF",
-							"opcional": true
+							"opcional": true,
+							"chavePrimaria": true
 						},
 						{
 							"nome": "telefone",
 							"opcional": true
 						}
-					]
+					],
+					"id": "1"
 				},
 				{
 					"nome": "médico",
@@ -148,22 +153,127 @@
 						},
 						{
 							"nome": "CRM",
-							"opcional": true
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "especialidade",
+							"multivalorado": "opcional",
+							"descricao": "A especialidade como atributo do médico também vale: a conversa não pede dados dela."
 						}
-					]
+					],
+					"id": "2"
 				},
 				{
-					"nome": "especialidade",
+					"id": "3",
+					"nome": "consulta",
 					"atributos": [
 						{
-							"nome": "nome",
-							"opcional": true
+							"nome": "data"
+						},
+						{
+							"nome": "horário"
+						},
+						{
+							"nome": "diagnóstico"
 						}
 					]
 				}
 			],
 			"relacionamentos": [
 				{
+					"id": "R1",
+					"nome": "faz",
+					"sinonimos": [
+						"marca",
+						"realiza",
+						"tem",
+						"possui"
+					],
+					"descricao": "Um paciente faz várias consultas; cada consulta é de um paciente",
+					"entidadeOrigem": {
+						"nome": "paciente",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
+					}
+				},
+				{
+					"id": "R2",
+					"nome": "atende",
+					"sinonimos": [
+						"realiza",
+						"faz",
+						"tem",
+						"possui"
+					],
+					"descricao": "Um médico atende várias consultas; cada consulta é com um médico",
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
+					}
+				}
+			]
+		},
+		{
+			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como agregação)",
+			"descricao": "O paciente volta ao mesmo médico, então o par se repete: a consulta é a agregação em volta do encontro, identificada pelo paciente, pelo médico e pela data e horário (P), como o aluguel da locadora.",
+			"entidades": [
+				{
+					"nome": "paciente",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "telefone",
+							"opcional": true
+						}
+					],
+					"id": "1"
+				},
+				{
+					"nome": "médico",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CRM",
+							"opcional": true,
+							"chavePrimaria": true
+						}
+					],
+					"id": "2"
+				},
+				{
+					"nome": "especialidade",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true,
+							"chavePrimaria": true
+						}
+					],
+					"id": "4"
+				}
+			],
+			"relacionamentos": [
+				{
+					"id": "R1",
 					"nome": "consulta",
 					"sinonimos": [
 						"atende",
@@ -177,18 +287,7 @@
 					"entidadeDestino": {
 						"nome": "paciente",
 						"cardinalidade": "M"
-					},
-					"atributosRelacionamento": [
-						{
-							"nome": "data"
-						},
-						{
-							"nome": "horário"
-						},
-						{
-							"nome": "diagnóstico"
-						}
-					]
+					}
 				},
 				{
 					"nome": "possui",
@@ -201,6 +300,347 @@
 					"entidadeDestino": {
 						"nome": "especialidade",
 						"cardinalidade": ""
+					},
+					"id": "R3"
+				}
+			],
+			"agregacoes": [
+				{
+					"nome": "consulta",
+					"relacionamento": "R1",
+					"chave": "composta",
+					"atributos": [
+						{
+							"nome": "data",
+							"chaveParcial": true,
+							"descricao": "Parte da chave: com paciente e médico (e o horário), diz qual consulta é."
+						},
+						{
+							"nome": "horário",
+							"chaveParcial": true,
+							"descricao": "Parte da chave, junto com a data."
+						},
+						{
+							"nome": "diagnóstico",
+							"chaveParcial": false
+						}
+					]
+				}
+			]
+		},
+		{
+			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como agregação) + especialidade como atributo",
+			"descricao": "O paciente volta ao mesmo médico, então o par se repete: a consulta é a agregação em volta do encontro, identificada pelo paciente, pelo médico e pela data e horário (P), como o aluguel da locadora.",
+			"entidades": [
+				{
+					"nome": "paciente",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "telefone",
+							"opcional": true
+						}
+					],
+					"id": "1"
+				},
+				{
+					"nome": "médico",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CRM",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "especialidade",
+							"multivalorado": "opcional",
+							"descricao": "A especialidade como atributo do médico também vale: a conversa não pede dados dela."
+						}
+					],
+					"id": "2"
+				}
+			],
+			"relacionamentos": [
+				{
+					"id": "R1",
+					"nome": "consulta",
+					"sinonimos": [
+						"atende",
+						"tem",
+						"possui"
+					],
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": "N"
+					},
+					"entidadeDestino": {
+						"nome": "paciente",
+						"cardinalidade": "M"
+					}
+				}
+			],
+			"agregacoes": [
+				{
+					"nome": "consulta",
+					"relacionamento": "R1",
+					"chave": "composta",
+					"atributos": [
+						{
+							"nome": "data",
+							"chaveParcial": true,
+							"descricao": "Parte da chave: com paciente e médico (e o horário), diz qual consulta é."
+						},
+						{
+							"nome": "horário",
+							"chaveParcial": true,
+							"descricao": "Parte da chave, junto com a data."
+						},
+						{
+							"nome": "diagnóstico",
+							"chaveParcial": false
+						}
+					]
+				}
+			]
+		},
+		{
+			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como entidade fraca)",
+			"descricao": "A consulta só existe com o paciente e o médico e é identificada por eles junto com a data e o horário (P): entidade fraca com dois relacionamentos identificadores.",
+			"entidades": [
+				{
+					"nome": "paciente",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "telefone",
+							"opcional": true
+						}
+					],
+					"id": "1"
+				},
+				{
+					"nome": "médico",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CRM",
+							"opcional": true,
+							"chavePrimaria": true
+						}
+					],
+					"id": "2"
+				},
+				{
+					"nome": "especialidade",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true,
+							"chavePrimaria": true
+						}
+					],
+					"id": "4"
+				},
+				{
+					"nome": "consulta",
+					"fraca": true,
+					"atributos": [
+						{
+							"nome": "data",
+							"chaveParcial": true,
+							"descricao": "Parte da chave: com paciente e médico (e o horário), diz qual consulta é."
+						},
+						{
+							"nome": "horário",
+							"chaveParcial": true,
+							"descricao": "Parte da chave, junto com a data."
+						},
+						{
+							"nome": "diagnóstico",
+							"chaveParcial": false
+						}
+					]
+				}
+			],
+			"relacionamentos": [
+				{
+					"id": "R1",
+					"nome": "faz",
+					"sinonimos": [
+						"marca",
+						"realiza",
+						"tem",
+						"possui"
+					],
+					"identificador": true,
+					"entidadeOrigem": {
+						"nome": "paciente",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
+					}
+				},
+				{
+					"id": "R2",
+					"nome": "atende",
+					"sinonimos": [
+						"realiza",
+						"faz",
+						"tem",
+						"possui"
+					],
+					"identificador": true,
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
+					}
+				},
+				{
+					"nome": "possui",
+					"nomeLivre": true,
+					"descricao": "A conversa não diz quantas especialidades cada médico tem: qualquer nome e qualquer cardinalidade valem, só a ligação conta",
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": ""
+					},
+					"entidadeDestino": {
+						"nome": "especialidade",
+						"cardinalidade": ""
+					},
+					"id": "R3"
+				}
+			]
+		},
+		{
+			"nome": "Modelo Entidade-Relacionamento - Clínica (consulta como entidade fraca) + especialidade como atributo",
+			"descricao": "A consulta só existe com o paciente e o médico e é identificada por eles junto com a data e o horário (P): entidade fraca com dois relacionamentos identificadores.",
+			"entidades": [
+				{
+					"nome": "paciente",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "telefone",
+							"opcional": true
+						}
+					],
+					"id": "1"
+				},
+				{
+					"nome": "médico",
+					"atributos": [
+						{
+							"nome": "nome",
+							"opcional": true
+						},
+						{
+							"nome": "CRM",
+							"opcional": true,
+							"chavePrimaria": true
+						},
+						{
+							"nome": "especialidade",
+							"multivalorado": "opcional",
+							"descricao": "A especialidade como atributo do médico também vale: a conversa não pede dados dela."
+						}
+					],
+					"id": "2"
+				},
+				{
+					"nome": "consulta",
+					"fraca": true,
+					"atributos": [
+						{
+							"nome": "data",
+							"chaveParcial": true,
+							"descricao": "Parte da chave: com paciente e médico (e o horário), diz qual consulta é."
+						},
+						{
+							"nome": "horário",
+							"chaveParcial": true,
+							"descricao": "Parte da chave, junto com a data."
+						},
+						{
+							"nome": "diagnóstico",
+							"chaveParcial": false
+						}
+					]
+				}
+			],
+			"relacionamentos": [
+				{
+					"id": "R1",
+					"nome": "faz",
+					"sinonimos": [
+						"marca",
+						"realiza",
+						"tem",
+						"possui"
+					],
+					"identificador": true,
+					"entidadeOrigem": {
+						"nome": "paciente",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
+					}
+				},
+				{
+					"id": "R2",
+					"nome": "atende",
+					"sinonimos": [
+						"realiza",
+						"faz",
+						"tem",
+						"possui"
+					],
+					"identificador": true,
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "consulta",
+						"cardinalidade": "N"
 					}
 				}
 			]

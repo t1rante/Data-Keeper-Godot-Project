@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Corretora rightmost
+Corretora: Boa tarde! Sou corretora da Imobiliária Lar Doce Lar. A gente anuncia imóvel pra alugar.
+Corretora: Preciso de um cadastro dos imóveis e de quem anuncia cada um. Hoje está tudo em fichas de papel.
+label perguntas_da_imobiliaria
+- Que tipos de imóvel vocês anunciam? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Corretora: Casa e apartamento. Só isso\: aqui não tem terreno nem sala comercial.
+	jump perguntas_da_imobiliaria
+- Um imóvel pode ser casa e apartamento ao mesmo tempo? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Corretora: Não, né? Ou é casa, ou é apartamento. Cobertura a gente cadastra como apartamento.
+	jump perguntas_da_imobiliaria
+- O que todo imóvel tem em comum? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Corretora: O código, o endereço e o valor do aluguel. Isso todo imóvel tem.
+	jump perguntas_da_imobiliaria
+- E o que muda entre casa e apartamento? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Corretora: Da casa, eu guardo o tamanho do quintal, que o povo com cachorro pergunta. Do apartamento, o andar e o valor do condomínio.
+	jump perguntas_da_imobiliaria
+- Quem anuncia os imóveis? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Corretora: Os corretores. Cada corretor anuncia vários imóveis, e cada imóvel é de um corretor só. Imóvel sem corretor não existe aqui, mas tem corretor novo que ainda não anunciou nada. Do corretor, o CRECI e o nome.
+	jump perguntas_da_imobiliaria
+- Já dá pra montar.
+Corretora: Ótimo! Se ficar bom, te mostro um apartamento com varanda.

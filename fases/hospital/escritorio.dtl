@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: E aí, {nome}! Treino de novo, mas hoje é hospital.
+Ana: Tem de tudo um pouco. Não vou dizer o quê.
+Bruno: Hospital me dá agonia. Eu desmaio até em exame de sangue.
+Ana: Desmaiou no exame da empresa. Antes da agulha.
+Bruno: Eu vi a agulha de longe! Foi o suficiente!
+- A diretora não precisa saber disso.
+	Bruno: Ninguém precisa. Né, Ana?
+	Ana: Já tá no grupo da firma.
+- Hospital me dá agonia também.
+	Ana: Então termina rápido.
+leave Ana
+leave Bruno

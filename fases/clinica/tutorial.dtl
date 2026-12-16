@@ -1,6 +1,7 @@
-# Tutorial do dia 3: a Ana explica quando um relacionamento vira entidade.
-Ana: Consulta é um caso clássico, {nome}.
-Ana: Dá pra desenhar como um relacionamento entre médico e paciente. É um losango, ninguém morre.
-Ana: Mas, se a consulta tem informação própria, ela pode virar entidade. Aí ela liga no médico e no paciente, cada ligação com seu 1 e seu N.
-Ana: As duas formas valem. A que não vale é inventar coisa que o médico não falou.
-Ana: E, se você não perguntou nada pra ele... boa sorte. Sério.
+# Clínica: fase de prática, sem conceito novo.
+Ana: Hoje não tem aula. Então toma a minha receita, que serve pra qualquer cliente. Não conta pro Bruno, que ele vai querer emoldurar.
+Ana: Um\: o que o cliente quer guardar, e tem vários, vira entidade. Dois\: o que ele diz de cada uma vira atributo, e o que nunca repete vira chave.
+Ana: Três\: verbo que liga duas coisas vira losango, com a cardinalidade perguntada nos dois sentidos. Quatro\: dado que sobrou, pergunta de quem ele é.
+Ana: Hoje a dúvida é a consulta\: ela é uma coisa com dados e identidade própria, uma entidade, ou é só o encontro do paciente com o médico?
+Ana: Lembra da locadora antes de decidir\: o mesmo paciente volta no mesmo médico? O que não vale é deixar data, horário e diagnóstico pendurados no lugar errado.
+Ana: E chave em toda entidade, como sempre. Data e horário repetem.

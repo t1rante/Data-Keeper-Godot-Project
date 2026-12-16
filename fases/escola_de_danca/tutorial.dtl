@@ -1,0 +1,7 @@
+# Tutorial da escola de dança: a segunda especialização, parcial e compartilhada.
+Ana: Triângulo de novo. O comum fica na entidade de cima, cada tipo guarda o seu, e os tipos herdam a chave.
+Ana: Na imobiliária era t e x. Hoje pensa de novo nas duas letras.
+Ana: Primeira pergunta\: todo mundo no cadastro é algum dos tipos? Se não, é parcial, letra p. Tecla T.
+Ana: Segunda\: alguém pode ser dois tipos ao mesmo tempo? Se pode, é compartilhada, ou sobreposta, letra c. Tecla X.
+# espera: bloco_marcado disjuncao
+Ana: E relacionamento que só um tipo tem liga no tipo, não na entidade de cima.

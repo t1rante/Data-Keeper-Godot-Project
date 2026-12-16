@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: E aí, {nome}! Hoje é pet shop. Se aparecer cachorro, eu fico com ele.
+Ana: Ninguém vai te dar cachorro, Bruno.
+Bruno: Vai que tem um sobrando! Um caramelo. Eu já tenho até o nome\: Backup.
+Ana: Backup. Pra quando o primeiro sumir?
+- Backup é um ótimo nome.
+	Bruno: Viu, Ana? O {nome} entende de cachorro.
+- Lá em casa tem a Isha. Uma gata.
+	Ana: Finalmente um assunto bom nesse escritório.
+	Bruno: Gata é legal, mas não busca a bolinha.
+	Ana: Porque ela tem dignidade, Bruno.
+leave Ana
+leave Bruno

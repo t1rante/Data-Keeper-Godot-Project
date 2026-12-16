@@ -6,6 +6,11 @@ extends Control
 ## fases/COMO_CRIAR_BANCOS_DE_PALAVRAS.md). Sem esse arquivo, o banco usa os
 ## nomes que o gabarito exige, sem distratores, e avisa no console.
 ##
+## Os identificadores (lista "identificadores": "id", "CPF", "ISBN"…) aparecem
+## primeiro, numa ficha azul: são as palavras que servem de chave. Toda entidade
+## precisa de chave, então o banco sempre tem pelo menos o "id", que vale para
+## qualquer entidade.
+##
 ## O banco cuida só das fichas e do arrasto. Quem acha o bloco embaixo do mouse
 ## e dá o nome é o quadro (quadro.gd), pelos sinais abaixo; as posições
 ## são da tela (as mesmas dos eventos de mouse).
@@ -16,28 +21,34 @@ signal palavra_arrastada(palavra: String, posicao: Vector2)
 signal palavra_solta(palavra: String, posicao: Vector2)
 
 const Verificador = preload("res://Script/correcao/verificador.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 
 ## Quanto o mouse precisa andar, com o botão apertado, para virar arrasto.
-const LIMIAR_DE_ARRASTO := 4.0
+const LIMIAR_DE_ARRASTO := 7.0
 const COR_DO_PAPEL := Color(1.0, 0.973, 0.855)
 const COR_DO_PAPEL_EM_CIMA := Color(1.0, 1.0, 0.95)
 const COR_DA_DOBRA := Color(0.839, 0.776, 0.588)
 const COR_DO_TEXTO := Color(0.16, 0.14, 0.1)
 const COR_DE_USADA := Color(0.36, 1.0, 0.945)  # ciano do post-it de entidade
-const TAMANHO_DA_FONTE := 14
+## Ficha de identificador (ID): papel azul-claro, dobra azul.
+const COR_DO_ID := Color(0.8, 0.91, 1.0)
+const COR_DO_ID_EM_CIMA := Color(0.9, 0.96, 1.0)
+const COR_DA_DOBRA_DO_ID := Color(0.42, 0.58, 0.86)
+const TAMANHO_DA_FONTE := 24
 
-## [{"texto", "usos"}]; usos 0 = sem limite.
+## [{"texto", "usos", "identificador"}]; usos 0 = sem limite.
 var palavras := []
 
 var _fantasma: PanelContainer
 
 
-## Listas do arquivo que viram fichas (no jogo elas aparecem misturadas).
-const LISTAS := ["palavras", "extras", "distratores"]
+## Listas do arquivo que viram fichas. Os identificadores vêm primeiro e à
+## parte; as outras três aparecem misturadas (o jogador não sabe qual é qual).
+const LISTAS := ["identificadores", "palavras", "extras", "distratores"]
 
 
-## Lê um banco de palavras. Devolve {"palavras": [{"texto", "usos"}]} ou {"erro"}.
-## As listas do arquivo vêm juntas, na ordem pedida em "ordem".
+## Lê um banco de palavras. Devolve {"palavras": [{"texto", "usos", "identificador"}]}
+## ou {"erro"}. Os identificadores vêm primeiro; o resto, junto, na ordem pedida em "ordem".
 static func ler(caminho: String) -> Dictionary:
 	if not FileAccess.file_exists(caminho):
 		return {"erro": "Banco de palavras não encontrado: " + caminho}
@@ -53,17 +64,20 @@ static func ler(caminho: String) -> Dictionary:
 			if texto == "" or vistas.has(texto):
 				continue
 			vistas[texto] = true
-			lidas.append({"texto": texto, "usos": int(entrada.get("usos", 0)) if entrada is Dictionary else 0})
+			lidas.append({"texto": texto, "usos": int(entrada.get("usos", 0)) if entrada is Dictionary else 0,
+					"identificador": lista == "identificadores"})
 	if lidas.is_empty():
 		return {"erro": "O banco de palavras não tem nenhuma palavra: " + caminho}
+	var ids := lidas.filter(func(p): return p.identificador)
+	var resto := lidas.filter(func(p): return not p.identificador)
 	match str(banco.get("ordem", "alfabetica")):
 		"arquivo":
 			pass
 		"embaralhada":
-			lidas.shuffle()
+			resto.shuffle()
 		_:
-			lidas.sort_custom(_em_ordem_alfabetica)
-	return {"palavras": lidas}
+			resto.sort_custom(_em_ordem_alfabetica)
+	return {"palavras": ids + resto}
 
 
 ## Ordem do dicionário: "área" fica junto do "a", não depois do "z".
@@ -87,8 +101,9 @@ func carregar(caminho_do_banco: String, caminho_do_gabarito: String) -> void:
 		var gabarito = JSON.parse_string(FileAccess.get_file_as_string(caminho_do_gabarito)) \
 				if FileAccess.file_exists(caminho_do_gabarito) else null
 		var nomes := Verificador.nomes_exigidos(gabarito if gabarito is Dictionary else {})
-		banco = {"palavras": nomes.map(func(n): return {"texto": n.nome, "usos": 0})}
+		banco = {"palavras": nomes.map(func(n): return {"texto": n.nome, "usos": 0, "identificador": false})}
 		banco.palavras.sort_custom(_em_ordem_alfabetica)
+		banco.palavras.push_front({"texto": "id", "usos": 0, "identificador": true})
 	palavras = banco.palavras
 	_montar_fichas()
 
@@ -104,7 +119,7 @@ func _montar_fichas() -> void:
 	for ficha in %Fichas.get_children():
 		ficha.queue_free()
 	for palavra in palavras:
-		var ficha := Ficha.new(palavra.texto, palavra.usos)
+		var ficha := Ficha.new(palavra.texto, palavra.usos, palavra.get("identificador", false))
 		ficha.arrastando.connect(_ao_arrastar)
 		ficha.solta.connect(_ao_soltar)
 		%Fichas.add_child(ficha)
@@ -137,6 +152,8 @@ class Ficha extends PanelContainer:
 
 	var texto := ""
 	var limite := 0
+	## Ficha de identificador (ID): azul, serve de chave.
+	var identificador := false
 	var usos := 0:
 		set(valor):
 			usos = valor
@@ -147,9 +164,10 @@ class Ficha extends PanelContainer:
 	var _inicio := Vector2.ZERO
 	var _mouse_em_cima := false
 
-	func _init(palavra: String, limite_de_usos: int):
+	func _init(palavra: String, limite_de_usos: int, de_identificador := false):
 		texto = palavra
 		limite = limite_de_usos
+		identificador = de_identificador
 		mouse_default_cursor_shape = Control.CURSOR_DRAG
 		tooltip_text = "Arraste até um bloco do quadro"
 		add_child(_rotulo(palavra))
@@ -160,7 +178,7 @@ class Ficha extends PanelContainer:
 	## Papel com a palavra (também usado na ficha que segue o mouse).
 	static func visual(palavra: String, cor: Color) -> PanelContainer:
 		var papel := PanelContainer.new()
-		papel.add_theme_stylebox_override("panel", _estilo(cor, false))
+		Molduras.aplicar(papel, "panel", _estilo(cor, false))
 		papel.add_child(_rotulo(palavra))
 		return papel
 
@@ -174,16 +192,17 @@ class Ficha extends PanelContainer:
 
 	## Papel de canto reto (pixel art) com a dobra embaixo. Palavra já usada no
 	## quadro ganha a dobra e uma faixa à esquerda em ciano.
-	static func _estilo(cor: Color, usada: bool) -> StyleBoxFlat:
+	static func _estilo(cor: Color, usada: bool, dobra := COR_DA_DOBRA) -> StyleBoxFlat:
 		var estilo := StyleBoxFlat.new()
+		estilo.anti_aliasing = false  # pixel: canto reto, sem borda borrada
 		estilo.bg_color = cor
-		estilo.border_color = COR_DE_USADA if usada else COR_DA_DOBRA
-		estilo.border_width_bottom = 3
-		estilo.border_width_left = 4 if usada else 0
-		estilo.content_margin_left = 8
-		estilo.content_margin_right = 8
-		estilo.content_margin_top = 3
-		estilo.content_margin_bottom = 4
+		estilo.border_color = COR_DE_USADA if usada else dobra
+		estilo.border_width_bottom = 6
+		estilo.border_width_left = 6 if usada else 0
+		estilo.content_margin_left = 13
+		estilo.content_margin_right = 13
+		estilo.content_margin_top = 5
+		estilo.content_margin_bottom = 7
 		return estilo
 
 	func esgotada() -> bool:
@@ -194,14 +213,16 @@ class Ficha extends PanelContainer:
 		_atualizar()
 
 	func _atualizar() -> void:
-		var cor := COR_DO_PAPEL_EM_CIMA if _mouse_em_cima and not esgotada() else COR_DO_PAPEL
-		add_theme_stylebox_override("panel", _estilo(cor, usos > 0))
+		var em_cima := _mouse_em_cima and not esgotada()
+		var cor := (COR_DO_ID_EM_CIMA if em_cima else COR_DO_ID) if identificador \
+				else (COR_DO_PAPEL_EM_CIMA if em_cima else COR_DO_PAPEL)
+		Molduras.aplicar(self, "panel", _estilo(cor, usos > 0, COR_DA_DOBRA_DO_ID if identificador else COR_DA_DOBRA))
 		modulate.a = 0.4 if esgotada() else 1.0
 		mouse_default_cursor_shape = Control.CURSOR_ARROW if esgotada() else Control.CURSOR_DRAG
-		if usos > 0:
-			tooltip_text = "No quadro %d vez(es). Arraste até um bloco do quadro" % usos
-		else:
-			tooltip_text = "Arraste até um bloco do quadro"
+		var dica := "Arraste até um bloco do quadro"
+		if identificador:
+			dica = "Identificador (ID): serve de chave. Ligue numa entidade, selecione e tecle C"
+		tooltip_text = ("No quadro %d vez(es). " % usos + dica) if usos > 0 else dica
 
 	func _gui_input(event: InputEvent) -> void:
 		# Depois de apertar, o Godot manda o mouse para esta ficha até soltar,

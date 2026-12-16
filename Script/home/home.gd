@@ -7,12 +7,14 @@ extends Control
 ##   cama ......... dormir (noite, ou quando não há mais clientes)
 ##   MENU / Esc ... menu de opções (salvar, sair)
 ##
-## A arte da casa ainda não está pronta: o quarto é Sprites/Fundo/Casa_dentro.png
-## (da caminhada), o protagonista é o sprite da caminhada vestido com a skin
-## (skins.gd), a Isha tem sprite provisório (Sprites/Personagens/isha.png) e o
+## O quarto é assets/fundos/Casa_dentro.png (o mesmo da caminhada), em pixel art
+## sem decoração: os enfeites são itens da loja. Os itens comprados ainda não têm
+## arte: aparecem como blocos com o nome, no lugar deles no quarto (LUGARES). O protagonista é o sprite da caminhada vestido com a skin
+## (skins.gd), a Isha tem sprite provisório (assets/personagens/isha.png) e o
 ## computador e os itens comprados são desenhados em código (pixel_art.gd).
 
 const Jogo = preload("res://Script/jogo/jogo.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Fases = preload("res://Script/jogo/fases.gd")
 const Fluxo = preload("res://Script/jogo/fluxo.gd")
 const Catalogo = preload("res://Script/jogo/catalogo.gd")
@@ -23,17 +25,32 @@ const LOJA = preload("res://Cenas/home/loja_do_computador.tscn")
 const MENU_DE_OPCOES = preload("res://Cenas/ui/menu_de_opcoes.tscn")
 
 const COR_DO_DESTAQUE := Color(1.0, 0.84, 0.0)
-## Onde fica cada coisa no quarto (coordenadas da tela, sobre Casa_dentro.png x3).
+## Onde fica cada item comprado no quarto (coordenadas da tela; o quarto é o
+## Casa_dentro.png ampliado 5x a partir de (-75, 100)). Cada retângulo cobre o
+## lugar do item no quarto em perspectiva: a estante no canto do fundo, o pôster
+## na parede entre o guarda-roupa e a cama, a planta no piso ao lado do
+## guarda-roupa, o sofá ou a poltrona à direita da cama, o tapete no centro do
+## piso com a mesa de centro em cima, a caminha embaixo da Isha, um quadro na
+## parede sobre o criado-mudo, o instrumento no piso entre o protagonista e a
+## cama, e as coisinhas da mesa na ponta livre dela (o computador fica na outra).
 const LUGARES := {
-	"parede": Rect2(655, 105, 80, 100),
-	"canto": Rect2(650, 292, 56, 96),
-	"estante": Rect2(28, 396, 112, 150),
-	"sala": Rect2(170, 492, 220, 72),
-	"centro": Rect2(420, 404, 104, 44),
-	"chao": Rect2(215, 345, 400, 135),
-	"gato": Rect2(262, 450, 136, 26),
+	"chao": Rect2(250, 575, 660, 175),
+	"parede": Rect2(1140, 195, 205, 120),
+	"quadro": Rect2(600, 220, 135, 125),
+	"estante": Rect2(455, 245, 120, 290),
+	"canto": Rect2(1140, 375, 115, 175),
+	"sala": Rect2(1665, 375, 250, 220),
+	"mesa_do_quarto": Rect2(55, 400, 105, 85),
+	"centro": Rect2(490, 540, 295, 145),
+	"instrumento": Rect2(1060, 600, 150, 260),
+	"gato": Rect2(390, 710, 325, 195),
 }
-const RETANGULO_DO_COMPUTADOR := Rect2(132, 172, 104, 90)
+## De trás para a frente (o tapete primeiro); o computador vem por último.
+const ORDEM_DOS_LUGARES := ["chao", "parede", "quadro", "estante", "canto", "sala", "mesa_do_quarto", "centro",
+		"instrumento", "gato"]
+## O computador da loja não é item comprado: tem arte, uma camada do tamanho do
+## quarto que vai sobre ele no mesmo lugar e escala (fica na mesa, em perspectiva).
+const ARTE_DO_COMPUTADOR := preload("res://assets/casa/computador.png")
 const DURACAO_DA_DICA := 4.0
 ## Quanto tempo a Isha fica de olhos fechados depois do carinho.
 const DURACAO_DO_RONRONAR := 1.6
@@ -45,6 +62,7 @@ var _tempo_do_ronronar := 0.0
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	%Desenhos.draw.connect(_desenhar)
 	%Efeitos.draw.connect(_desenhar_efeitos)
 	for par in [[%Computador, "Computador: comprar móveis, decoração e skins"],
@@ -53,6 +71,7 @@ func _ready() -> void:
 		par[0].mouse_entered.connect(_ao_passar.bind(par[0], par[1]))
 		par[0].mouse_exited.connect(_ao_sair.bind(par[0]))
 	%Computador.pressed.connect(abrir_loja)
+	_botao_no_computador()
 	%Gato.pressed.connect(fazer_carinho)
 	%Cama.pressed.connect(dormir)
 	%Porta.pressed.connect(ir_trabalhar)
@@ -133,7 +152,7 @@ func fazer_carinho() -> void:
 	var primeiro := Jogo.fazer_carinho()
 	Sons.tocar_miado()
 	_tempo_do_ronronar = DURACAO_DO_RONRONAR
-	var cabeca: Vector2 = %Isha.position + Vector2(32, -42)
+	var cabeca: Vector2 = %Isha.position + Vector2(53, -70)
 	for i in 3:
 		_coracoes.append({"posicao": cabeca + Vector2(randf_range(-26, 18), randf_range(-6, 6)), "vida": 1.2 + i * 0.25})
 	_dizer("Rrrrr... a Isha ficou feliz!" if primeiro else "A Isha adora carinho. (%d carinhos até hoje)" % Jogo.carinhos)
@@ -200,12 +219,27 @@ func _ao_sair(alvo: Control) -> void:
 
 func _desenhar() -> void:
 	var tela: Control = %Desenhos
-	# Itens comprados, cada um no seu lugar (o tapete por baixo de tudo).
-	for lugar in ["chao", "parede", "canto", "estante", "sala", "centro", "gato"]:
+	# Itens comprados, de trás para a frente, cada um no seu lugar.
+	for lugar in ORDEM_DOS_LUGARES:
 		var id: String = Jogo.equipados.get(lugar, "")
 		if id != "" and not Catalogo.item(id).is_empty():
-			_desenhar_item(tela, Catalogo.item(id), LUGARES[lugar])
-	PixelArt.desenhar_computador(tela, RETANGULO_DO_COMPUTADOR, true)
+			PixelArt.bloco_do_item(tela, Catalogo.item(id), LUGARES[lugar], lugar == "chao")
+	tela.draw_texture_rect(ARTE_DO_COMPUTADOR, _retangulo_do_quarto(), false)
+
+
+## Onde o quarto (Casa_dentro.png) aparece na tela; as camadas dos itens vão no mesmo lugar.
+func _retangulo_do_quarto() -> Rect2:
+	return Rect2($Quarto.position, $Quarto.size)
+
+
+## O botão do computador cobre o desenho dele (a parte não transparente da camada).
+func _botao_no_computador() -> void:
+	var computador: Texture2D = ARTE_DO_COMPUTADOR
+	var usado := computador.get_image().get_used_rect()
+	var quarto := _retangulo_do_quarto()
+	var escala := quarto.size.x / computador.get_width()
+	%Computador.position = quarto.position + Vector2(usado.position) * escala
+	%Computador.size = Vector2(usado.size) * escala
 
 
 ## Por cima da noite: corações do carinho e o destaque do que está sob o mouse.
@@ -216,25 +250,6 @@ func _desenhar_efeitos() -> void:
 		var paleta := {}
 		for letra in PixelArt.PALETA_DO_CORACAO:
 			paleta[letra] = Color(PixelArt.PALETA_DO_CORACAO[letra], transparencia)
-		PixelArt.desenhar(tela, PixelArt.CORACAO, paleta, coracao.posicao, 4.0)
+		PixelArt.desenhar(tela, PixelArt.CORACAO, paleta, coracao.posicao, 7.0)
 	if _destaque.has_area():
 		tela.draw_rect(_destaque.grow(4), COR_DO_DESTAQUE, false, 3.0)
-
-
-## Item comprado sem arte ainda: caixa na cor dele com o nome escrito.
-func _desenhar_item(tela: Control, item: Dictionary, onde: Rect2) -> void:
-	var cor := Color(item.get("cor", "#b07cff"))
-	if item.lugar == "chao":
-		# Tapete xadrez por cima do tapete do quarto.
-		var lado := 15.0
-		for y in int(onde.size.y / lado):
-			for x in int(onde.size.x / lado):
-				if (x + y) % 2 == 0:
-					tela.draw_rect(Rect2(onde.position + Vector2(x, y) * lado, Vector2(lado, lado)), Color(cor, 0.55))
-		return
-	tela.draw_rect(onde, cor)
-	tela.draw_rect(Rect2(onde.position.x, onde.end.y - 6, onde.size.x, 6), cor.darkened(0.3))
-	tela.draw_rect(onde, PixelArt.TINTA, false, 3.0)
-	var fonte := ThemeDB.fallback_font
-	tela.draw_multiline_string(fonte, onde.position + Vector2(4, 15), item.nome, HORIZONTAL_ALIGNMENT_CENTER,
-			onde.size.x - 8, 11, -1, PixelArt.TINTA)

@@ -1,0 +1,37 @@
+{
+	"problema": "Academia",
+	"descricao": "Banco de palavras da conversa fases/academia/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"matrícula",
+		"código"
+	],
+	"palavras": [
+		"aluno",
+		"plano",
+		"assina",
+		"contrata",
+		"nome",
+		"endereço",
+		"rua",
+		"bairro",
+		"cidade",
+		"telefone",
+		"data de nascimento",
+		"idade",
+		"mensalidade"
+	],
+	"extras": [
+		"e-mail",
+		"peso",
+		"altura"
+	],
+	"distratores": [
+		"academia",
+		"personal",
+		"esteira",
+		"haltere",
+		"recepcionista"
+	]
+}

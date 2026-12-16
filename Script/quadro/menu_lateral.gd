@@ -23,7 +23,7 @@ const DURACAO_DA_ANIMACAO := 0.2
 
 @export var lado := Lado.DIREITA
 ## Distância do topo do painel até a aba.
-@export var posicao_da_aba := 14.0
+@export var posicao_da_aba := 32.0
 ## Aparece ao passar o mouse na aba.
 @export var titulo := ""
 @export var aberto_no_inicio := false

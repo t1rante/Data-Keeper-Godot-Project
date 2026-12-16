@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: {nome}, último treino da temporada! Transportadora. Esse é o chefão.
+Ana: É o mais difícil de todos. Se sair 100%, eu te pago um café.
+Bruno: Ela nunca pagou café pra ninguém, mermão. É sério.
+Ana: Paguei um em 2021. Pro estagiário. Ele chorou.
+- Aceito o desafio.
+	Ana: Veremos.
+- E se não sair 100%?
+	Ana: Aí o café fica comigo. Como sempre.
+Bruno: E depois a gente comemora! Eu trago o bolo. Da padaria, Ana. Não fui eu que fiz.
+Ana: Graças a Deus.
+leave Ana
+leave Bruno

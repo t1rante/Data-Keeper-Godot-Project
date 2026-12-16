@@ -1,0 +1,109 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Escola de dança",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/escola_de_danca/conversa.dtl (segunda fase de especialização). Aluno e professor são tipos de pessoa: o comum (CPF, nome, telefone) fica na pessoa e cada tipo guarda o seu (nível, salário). Parcial (p): quem só fez a aula experimental não é aluno nem professor. Compartilhada (c), ou sobreposta: a Bia é as duas coisas. As turmas ligam nos tipos: o professor ministra, o aluno frequenta. As filhas herdam a chave da pessoa.",
+		"entidades": [
+			{
+				"nome": "pessoa",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada pessoa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "telefone"
+					}
+				]
+			},
+			{
+				"nome": "aluno",
+				"atributos": [
+					{
+						"nome": "nível"
+					}
+				]
+			},
+			{
+				"nome": "professor",
+				"atributos": [
+					{
+						"nome": "salário"
+					}
+				]
+			},
+			{
+				"nome": "turma",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada turma; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "estilo"
+					},
+					{
+						"nome": "horário"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "ministra",
+				"sinonimos": [
+					"ensina"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "professor",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "turma",
+					"cardinalidade": "(1,N)"
+				}
+			},
+			{
+				"nome": "frequenta",
+				"sinonimos": [
+					"participa"
+				],
+				"id": "R2",
+				"entidadeOrigem": {
+					"nome": "aluno",
+					"cardinalidade": "N"
+				},
+				"entidadeDestino": {
+					"nome": "turma",
+					"cardinalidade": "M"
+				}
+			}
+		],
+		"especializacoes": [
+			{
+				"entidadePai": {
+					"nome": "pessoa"
+				},
+				"entidadesFilhas": [
+					{
+						"nome": "aluno"
+					},
+					{
+						"nome": "professor"
+					}
+				],
+				"total": false,
+				"exclusiva": false,
+				"descricao": "Parcial (p): tem pessoa no cadastro que não é aluno nem professor. Compartilhada (c), ou sobreposta: pode ser os dois."
+			}
+		]
+	}
+}

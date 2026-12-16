@@ -6,6 +6,7 @@ extends CanvasLayer
 ## Esc fecha (com as configurações abertas, fecha só elas).
 
 const Fluxo = preload("res://Script/jogo/fluxo.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Jogo = preload("res://Script/jogo/jogo.gd")
 const CONFIGURACOES = preload("res://Cenas/telas/configuracoes.tscn")
 
@@ -13,6 +14,7 @@ var lugar_do_save := "home"
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
 	%Continuar.pressed.connect(fechar)

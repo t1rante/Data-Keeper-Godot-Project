@@ -1,0 +1,284 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Hospital",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/hospital/conversa.dtl (prática). Junta especialização (parcial e exclusiva: tem funcionário administrativo, e ninguém é médico e enfermeiro), autorrelacionamento com papéis (o preceptor orienta residentes) e entidade fraca (o leito é numerado dentro da ala). Toda entidade precisa de chave; médico e enfermeiro herdam a do funcionário.",
+		"entidades": [
+			{
+				"nome": "funcionário",
+				"atributos": [
+					{
+						"nome": "matrícula",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada funcionário; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "médico",
+				"atributos": [
+					{
+						"nome": "CRM"
+					}
+				]
+			},
+			{
+				"nome": "enfermeiro",
+				"atributos": [
+					{
+						"nome": "COREN"
+					}
+				]
+			},
+			{
+				"nome": "ala",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada ala; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "leito",
+				"fraca": true,
+				"atributos": [
+					{
+						"nome": "número",
+						"chaveParcial": true,
+						"descricao": "Chave parcial: só identifica junto com a ala."
+					},
+					{
+						"nome": "tipo",
+						"chaveParcial": false
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "orienta",
+				"id": "R1",
+				"descricao": "Autorrelacionamento. Perto do preceptor: quantos preceptores cada residente tem (0 a 1). Perto do residente: quantos residentes cada preceptor orienta (0 a N).",
+				"entidadeOrigem": {
+					"nome": "médico",
+					"cardinalidade": "(0,1)",
+					"papel": "preceptor"
+				},
+				"entidadeDestino": {
+					"nome": "médico",
+					"cardinalidade": "(0,N)",
+					"papel": "residente"
+				}
+			},
+			{
+				"nome": "tem",
+				"sinonimos": [
+					"possui"
+				],
+				"id": "R2",
+				"identificador": true,
+				"entidadeOrigem": {
+					"nome": "ala",
+					"cardinalidade": "1"
+				},
+				"entidadeDestino": {
+					"nome": "leito",
+					"cardinalidade": "N"
+				}
+			},
+			{
+				"nome": "trabalha em",
+				"sinonimos": [
+					"trabalha",
+					"tem",
+					"possui"
+				],
+				"id": "R3",
+				"entidadeOrigem": {
+					"nome": "enfermeiro",
+					"cardinalidade": "(1,N)"
+				},
+				"entidadeDestino": {
+					"nome": "ala",
+					"cardinalidade": "(1,1)"
+				}
+			}
+		],
+		"especializacoes": [
+			{
+				"entidadePai": {
+					"nome": "funcionário"
+				},
+				"entidadesFilhas": [
+					{
+						"nome": "médico"
+					},
+					{
+						"nome": "enfermeiro"
+					}
+				],
+				"total": false,
+				"exclusiva": true,
+				"descricao": "Parcial (p): tem funcionário administrativo. Exclusiva (x): ninguém é médico e enfermeiro."
+			}
+		]
+	},
+	"alternativas": [
+		{
+			"nome": "Modelo Entidade-Relacionamento - Hospital (residente como tipo de médico)",
+			"descricao": "Todo residente é um médico: residente como especialização parcial de médico, orientado por um médico (o preceptor).",
+			"entidades": [
+				{
+					"nome": "funcionário",
+					"atributos": [
+						{
+							"nome": "matrícula",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada funcionário; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						},
+						{
+							"nome": "nome"
+						}
+					]
+				},
+				{
+					"nome": "médico",
+					"atributos": [
+						{
+							"nome": "CRM"
+						}
+					]
+				},
+				{
+					"nome": "enfermeiro",
+					"atributos": [
+						{
+							"nome": "COREN"
+						}
+					]
+				},
+				{
+					"nome": "ala",
+					"atributos": [
+						{
+							"nome": "código",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada ala; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						},
+						{
+							"nome": "nome"
+						}
+					]
+				},
+				{
+					"nome": "leito",
+					"fraca": true,
+					"atributos": [
+						{
+							"nome": "número",
+							"chaveParcial": true,
+							"descricao": "Chave parcial: só identifica junto com a ala."
+						},
+						{
+							"nome": "tipo",
+							"chaveParcial": false
+						}
+					]
+				},
+				{
+					"nome": "residente",
+					"atributos": []
+				}
+			],
+			"relacionamentos": [
+				{
+					"nome": "orienta",
+					"id": "R1",
+					"descricao": "Autorrelacionamento. Perto do preceptor: quantos preceptores cada residente tem (0 a 1). Perto do residente: quantos residentes cada preceptor orienta (0 a N).",
+					"entidadeOrigem": {
+						"nome": "médico",
+						"cardinalidade": "(1,1)"
+					},
+					"entidadeDestino": {
+						"nome": "residente",
+						"cardinalidade": "(0,N)"
+					}
+				},
+				{
+					"nome": "tem",
+					"sinonimos": [
+						"possui"
+					],
+					"id": "R2",
+					"identificador": true,
+					"entidadeOrigem": {
+						"nome": "ala",
+						"cardinalidade": "1"
+					},
+					"entidadeDestino": {
+						"nome": "leito",
+						"cardinalidade": "N"
+					}
+				},
+				{
+					"nome": "trabalha em",
+					"sinonimos": [
+						"trabalha",
+						"tem",
+						"possui"
+					],
+					"id": "R3",
+					"entidadeOrigem": {
+						"nome": "enfermeiro",
+						"cardinalidade": "(1,N)"
+					},
+					"entidadeDestino": {
+						"nome": "ala",
+						"cardinalidade": "(1,1)"
+					}
+				}
+			],
+			"especializacoes": [
+				{
+					"entidadePai": {
+						"nome": "funcionário"
+					},
+					"entidadesFilhas": [
+						{
+							"nome": "médico"
+						},
+						{
+							"nome": "enfermeiro"
+						}
+					],
+					"total": false,
+					"exclusiva": true,
+					"descricao": "Parcial (p): tem funcionário administrativo. Exclusiva (x): ninguém é médico e enfermeiro."
+				},
+				{
+					"entidadePai": {
+						"nome": "médico"
+					},
+					"entidadesFilhas": [
+						{
+							"nome": "residente"
+						}
+					],
+					"total": false
+				}
+			]
+		}
+	]
+}

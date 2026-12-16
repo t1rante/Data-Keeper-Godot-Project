@@ -1,8 +1,8 @@
-[background arg="res://Sprites/Fundo/Escritorio_dentro2.png" fade="0.0"]
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
 join Player leftmost
 join Loja_de_roupa rightmost
-Loja_de_roupa: Oi, tudo bem? Você que é o {nome}? O Bruno falou muito bem de você!
-Loja_de_roupa: Preciso de um sistema para registrar os meus clientes e exatamente quais produtos eles compraram!
+Loja_de_roupa: Oi, tudo bem? Você que é o {nome}? O Bruno falou muito bem de você! Falou tanto que eu até desconfiei.
+Loja_de_roupa: Preciso de um sistema para registrar os meus clientes e exatamente quais produtos eles compraram! Hoje eu uso o caderno de receitas da minha avó. Tem pedido anotado do lado do bolo de fubá.
 label perguntas_da_loja
 - Os clientes precisam entrar com e-mail na plataforma de vocês? | [if {perguntou.p1} == false]
 	set {perguntou.p1} = true
@@ -15,11 +15,11 @@ label perguntas_da_loja
 	Loja_de_roupa: E o mesmo produto aparece em um monte de pedidos diferentes. Aquela blusa listrada vende que é uma beleza!
 	jump perguntas_da_loja
 - Certo, prossiga.
-Loja_de_roupa: Também é importante a gente ter guardado qual tamanho de produto ele comprou, para conseguirmos separar o certo!
+Loja_de_roupa: Também preciso do tamanho de cada peça, P, M ou G, senão a gente separa errado!
 label mais_da_loja
 - Tem mais informações de um produto que são importantes? | [if {perguntou.p3} == false]
 	set {perguntou.p3} = true
-	Loja_de_roupa: Ah, tem! A cor, porque tenho blusa igualzinha em cinco cores. E o preço, claro, senão eu vou à falência.
+	Loja_de_roupa: Ah, tem! A cor, porque a mesma blusa vem em cinco cores, e cada cor tem a sua etiqueta. E o preço, claro, senão eu vou à falência.
 	jump mais_da_loja
 - Obrigado! Acho que eu entendi.
-Loja_de_roupa: Maravilha! Fico esperando, viu?
+Loja_de_roupa: Maravilha! Se ficar bom, te dou desconto. Pequeno. Bem pequeno.

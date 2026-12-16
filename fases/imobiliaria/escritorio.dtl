@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Fala, {nome}! Hoje é imobiliária. Se tiver apartamento barato com varanda, me avisa.
+Ana: Não tem. Nunca tem.
+Bruno: Tô procurando faz dois anos. Quero varanda gourmet.
+Ana: Pra fazer o quê? Você só esquenta miojo.
+Bruno: Miojo gourmet, Ana. Na varanda.
+- Quanto você pode pagar, Bruno?
+	Bruno: Isso é pergunta que se faça?
+	Ana: É exatamente a primeira pergunta que a corretora vai fazer.
+- Varanda é importante mesmo.
+	Bruno: Obrigado! O {nome} entende de qualidade de vida.
+leave Ana
+leave Bruno

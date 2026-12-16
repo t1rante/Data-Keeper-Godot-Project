@@ -1,0 +1,40 @@
+{
+	"problema": "Hotel",
+	"descricao": "Banco de palavras da conversa fases/hotel/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"número"
+	],
+	"palavras": [
+		"hóspede",
+		"quarto",
+		"reserva",
+		"hospeda-se em",
+		"nome",
+		"endereço",
+		"rua",
+		"cidade",
+		"país",
+		"telefone",
+		"andar",
+		"valor da diária",
+		"data de entrada",
+		"data de saída",
+		"número de noites"
+	],
+	"extras": [
+		"e-mail",
+		"idade",
+		"camas"
+	],
+	"distratores": [
+		"hotel",
+		"recepção",
+		"frigobar",
+		"piscina",
+		"camareira",
+		"toalha"
+	]
+}

@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Dono_da_locadora rightmost
+Dono_da_locadora: Boa tarde, meu jovem. Locadora Roda Bem, desde quando aluguel de carro era com fita cassete no rádio.
+Dono_da_locadora: Preciso de um sistema pros aluguéis. E pras multas, que é onde eu perco dinheiro.
+label perguntas_da_locadora
+- Um cliente aluga o mesmo carro mais de uma vez? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Dono_da_locadora: Toda hora! O seu Mário aluga o mesmo Gol todo fim de mês. Cliente e carro se repetem. O que muda é o dia em que ele retira o carro.
+	jump perguntas_da_locadora
+- Como vocês sabem qual aluguel é qual? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Dono_da_locadora: Pelo cliente, pelo carro e pela data de retirada. Os três juntos nunca se repetem\: ninguém retira o mesmo carro duas vezes no mesmo dia.
+	jump perguntas_da_locadora
+- O que mais fica guardado do aluguel? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Dono_da_locadora: A data de devolução, pra cobrar o atraso.
+	jump perguntas_da_locadora
+- E as multas? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Dono_da_locadora: Multa é do aluguel, não do cliente nem do carro\: foi naquele aluguel que alguém passou no radar. Um aluguel pode ter várias multas, cada multa é de um aluguel só. Da multa, o código, o valor e o motivo.
+	jump perguntas_da_locadora
+- E do cliente e do carro? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Dono_da_locadora: Do cliente, o CPF e o nome. Do carro, a placa e o modelo.
+	jump perguntas_da_locadora
+- Entendi.
+Dono_da_locadora: Muito bem. Devolve o diagrama sem multa, hein!

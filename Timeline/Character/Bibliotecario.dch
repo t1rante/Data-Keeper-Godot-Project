@@ -12,14 +12,14 @@
 },
 &"default_portrait": "Default",
 &"description": "",
-&"display_name": "Bibliotecario",
+&"display_name": "Bibliotecário",
 &"mirror": false,
 &"nicknames": ["Cliente"],
 &"offset": Vector2(0, 0),
 &"portraits": {
 "Default": {
 "export_overrides": {
-"image": "\"res://Sprites/Personagens/Bibliotecario.png\""
+"image": "\"res://assets/personagens/retratos/Bibliotecario.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -1,7 +1,7 @@
-[background arg="res://Sprites/Fundo/Escritorio_dentro2.png" fade="0.0"]
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
 join Player leftmost
 join Médico rightmost
-Médico: Bom dia. Serei breve, tenho pacientes esperando.
+Médico: Bom dia. Serei breve, tenho pacientes esperando. E não, eu não olho garganta no corredor.
 Médico: Preciso organizar a minha clínica: os pacientes, os médicos que atendem aqui e as consultas.
 label perguntas_da_clinica
 - Os médicos têm especialidades diferentes? | [if {perguntou.p1} == false]
@@ -20,4 +20,4 @@ label consulta_da_clinica
 	Médico: A data e o horário, para a agenda não encavalar. E o diagnóstico, que é o que importa de verdade.
 	jump consulta_da_clinica
 - Perfeito, vou preparar a modelagem.
-Médico: Obrigado. Mande notícias.
+Médico: Obrigado. Mande notícias. E beba água.

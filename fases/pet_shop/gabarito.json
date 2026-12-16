@@ -1,0 +1,101 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Pet shop",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/pet_shop/conversa.dtl (dia 5: entidade fraca, relacionamento identificador e chave parcial). O pet só existe por causa do dono e é identificado pelo nome junto com o dono: entidade fraca, ligada ao dono por um relacionamento identificador, com o nome como chave parcial. O pet recebe vários serviços e cada serviço atende vários pets, com a data. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "dono",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada dono; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "telefone"
+					}
+				]
+			},
+			{
+				"nome": "pet",
+				"fraca": true,
+				"atributos": [
+					{
+						"nome": "nome",
+						"chaveParcial": true,
+						"descricao": "Chave parcial: só identifica junto com o dono."
+					},
+					{
+						"nome": "espécie",
+						"chaveParcial": false
+					},
+					{
+						"nome": "raça",
+						"chaveParcial": false
+					}
+				]
+			},
+			{
+				"nome": "serviço",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada serviço; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "preço"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "tem",
+				"sinonimos": [
+					"possui"
+				],
+				"id": "R1",
+				"identificador": true,
+				"descricao": "Relacionamento identificador: o pet depende do dono para existir e para ser identificado.",
+				"entidadeOrigem": {
+					"nome": "dono",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "pet",
+					"cardinalidade": "(1,N)"
+				}
+			},
+			{
+				"nome": "recebe",
+				"sinonimos": [
+					"usa"
+				],
+				"id": "R2",
+				"atributosRelacionamento": [
+					{
+						"nome": "data"
+					}
+				],
+				"entidadeOrigem": {
+					"nome": "pet",
+					"cardinalidade": "N"
+				},
+				"entidadeDestino": {
+					"nome": "serviço",
+					"cardinalidade": "M"
+				}
+			}
+		]
+	}
+}

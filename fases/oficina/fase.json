@@ -1,0 +1,6 @@
+{
+	"nome": "Oficina mecânica",
+	"cliente": "o mecânico da oficina",
+	"pagamento": 320,
+	"descricao": "Pagamento: reais que o cliente paga por um diagrama 100% certo; nota menor recebe a mesma fração."
+}

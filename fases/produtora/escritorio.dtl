@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: {nome}! Hoje é produtora de shows, mermão! Pede ingresso pra gente!
+Ana: Pede pra mim. Show de metal, se tiver.
+Bruno: Metal? Você?
+Ana: Por que a surpresa? Eu sou calma assim porque grito no show.
+- Que banda você curte, Ana?
+	Ana: Você não conhece. Ninguém conhece. É por isso que é boa.
+- Eu vou junto!
+	Ana: Tá. Mas fica longe de mim na roda.
+Bruno: E já aviso\: hoje o diagrama é cabeludo. Sem trocadilho com o show.
+leave Ana
+leave Bruno

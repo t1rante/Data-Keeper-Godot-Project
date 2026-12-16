@@ -2,12 +2,19 @@
 	"diagrama": {
 		"nome": "Modelo Entidade-Relacionamento - Loja de Roupas",
 		"versao": "1.0",
-		"descricao": "Gabarito do diálogo fases/loja_de_roupa/conversa.dtl: produtos com tamanho, cor e preço; clientes fazem pedidos; um pedido tem vários produtos e um produto aparece em vários pedidos.",
+		"descricao": "Gabarito do diálogo fases/loja_de_roupa/conversa.dtl: produtos com tamanho, cor e preço; clientes fazem pedidos; um pedido tem vários produtos e um produto aparece em vários pedidos. Toda entidade precisa de chave (o corretor aceita qualquer uma que não dê para provar que se repete; ver COMO_ESCREVER_GABARITOS.md).",
 		"entidades": [
 			{
 				"id": "1",
 				"nome": "cliente",
-				"atributos": []
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada cliente; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					}
+				]
 			},
 			{
 				"id": "2",
@@ -25,6 +32,12 @@
 					"peça"
 				],
 				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada produto; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
 					{
 						"nome": "tamanho",
 						"tipo": "VARCHAR(10)",
@@ -100,7 +113,14 @@
 			"entidades": [
 				{
 					"nome": "cliente",
-					"atributos": []
+					"atributos": [
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada cliente; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						}
+					]
 				},
 				{
 					"nome": "pedido",
@@ -116,6 +136,12 @@
 						"peça"
 					],
 					"atributos": [
+						{
+							"nome": "código",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada produto; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						},
 						{
 							"nome": "tamanho",
 							"chavePrimaria": false

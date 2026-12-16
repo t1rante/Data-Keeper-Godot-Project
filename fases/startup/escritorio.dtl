@@ -1,0 +1,15 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Coé, {nome}! Hoje é startup. Vai ter palavra em inglês, prepara o coração.
+Ana: Vai ter "sinergia". Se eu ouvir "sinergia", eu vou embora.
+Bruno: E "disruptivo". E "escalar". E "pivotar".
+Ana: Bruno, você tá fazendo de propósito.
+Bruno: Tô só alinhando as expectativas, Ana. Sinergia.
+- Ana, ele falou sinergia.
+	Ana: Eu ouvi. Tô decidindo se vou embora.
+- Bruno, foca.
+	Bruno: Foquei. Tô full focado.
+	Ana: Ele não tá.
+leave Ana
+leave Bruno

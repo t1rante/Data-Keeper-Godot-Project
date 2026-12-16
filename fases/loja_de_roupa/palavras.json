@@ -2,6 +2,11 @@
 	"problema": "Loja de roupas",
 	"descricao": "Banco de palavras da conversa fases/loja_de_roupa/conversa.dtl. O jogador arrasta estas palavras até os blocos para dar nome a eles. O gabarito é o gabarito.json desta mesma pasta.",
 	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"código",
+		"CPF"
+	],
 	"palavras": [
 		"cliente",
 		"pedido",
@@ -17,10 +22,8 @@
 	],
 	"extras": [
 		"nome",
-		"CPF",
 		"data",
-		"quantidade",
-		"código"
+		"quantidade"
 	],
 	"distratores": [
 		"loja",

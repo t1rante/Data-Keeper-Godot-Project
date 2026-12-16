@@ -1,0 +1,107 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Produtora de shows",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/produtora/conversa.dtl (primeira fase de agregação: chave das entidades). O equipamento é de cada apresentação (a banda naquele festival), ou seja, de um relacionamento: a agregação 'apresentação' embrulha o 'toca em' e participa do 'usa' com o equipamento. Cada banda toca uma vez por festival, então a apresentação é identificada pelas chaves da banda e do festival: a agregação não tem chave própria. O horário fica no 'toca em'. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "banda",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada banda; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "estilo"
+					}
+				]
+			},
+			{
+				"nome": "festival",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada festival; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "cidade"
+					}
+				]
+			},
+			{
+				"nome": "equipamento",
+				"atributos": [
+					{
+						"nome": "número de série",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada equipamento; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "tipo"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "toca em",
+				"sinonimos": [
+					"toca",
+					"se apresenta em",
+					"apresentação"
+				],
+				"id": "R1",
+				"atributosRelacionamento": [
+					{
+						"nome": "horário"
+					}
+				],
+				"entidadeOrigem": {
+					"nome": "banda",
+					"cardinalidade": "N"
+				},
+				"entidadeDestino": {
+					"nome": "festival",
+					"cardinalidade": "M"
+				}
+			},
+			{
+				"id": "R2",
+				"nome": "usa",
+				"sinonimos": [
+					"aluga"
+				],
+				"descricao": "Liga a agregação (a apresentação) ao equipamento.",
+				"participantes": [
+					{
+						"nome": "apresentação",
+						"cardinalidade": "(0,N)"
+					},
+					{
+						"nome": "equipamento",
+						"cardinalidade": "(1,N)"
+					}
+				]
+			}
+		],
+		"agregacoes": [
+			{
+				"nome": "apresentação",
+				"relacionamento": "R1",
+				"chave": "entidades",
+				"descricao": "Identificada pelas chaves da banda e do festival (cada banda toca uma vez por festival): sem chave própria."
+			}
+		]
+	}
+}

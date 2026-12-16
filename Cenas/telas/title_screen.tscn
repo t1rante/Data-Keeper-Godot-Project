@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cqshtl5p51k4u"]
 
-[ext_resource type="Texture2D" uid="uid://cnd5d1u7kvcu5" path="res://assets/logo_data_keepers.png" id="1_ak2if"]
-[ext_resource type="Texture2D" uid="uid://xjghwaq3jmrb" path="res://assets/fundo_do_titulo.png" id="4_degrade"]
+[ext_resource type="Texture2D" uid="uid://cnd5d1u7kvcu5" path="res://assets/interface/titulo/logo_data_keepers.png" id="1_ak2if"]
 [ext_resource type="Script" uid="uid://dxvlgb3qk6lpq" path="res://Script/telas/title_screen.gd" id="1_ig5kc"]
-[ext_resource type="Theme" uid="uid://dpyiayt2o0j8c" path="res://assets/tema/novo.tres" id="3_ig5kc"]
+[ext_resource type="Theme" uid="uid://dpyiayt2o0j8c" path="res://assets/interface/tema_do_titulo/novo.tres" id="3_ig5kc"]
+[ext_resource type="Texture2D" uid="uid://xjghwaq3jmrb" path="res://assets/interface/titulo/fundo_do_titulo.png" id="4_degrade"]
 
 [sub_resource type="Gradient" id="Gradient_ak2if"]
 offsets = PackedFloat32Array(0.40361446)
@@ -36,7 +36,7 @@ layout_mode = 2
 texture = SubResource("GradientTexture2D_ig5kc")
 expand_mode = 2
 
-[node name="Degrade" type="TextureRect" parent="MarginContainer"]
+[node name="Degrade" type="TextureRect" parent="MarginContainer" unique_id=405146803]
 self_modulate = Color(1, 1, 1, 0.45)
 texture_filter = 1
 layout_mode = 2
@@ -49,8 +49,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 
 [node name="Sprite2D" type="Sprite2D" parent="MarginContainer/HBoxContainer" unique_id=1489034590]
-position = Vector2(-349.99997, 272)
-scale = Vector2(0.78461957, 0.70161295)
+position = Vector2(-583, 453)
 texture = ExtResource("1_ak2if")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=701584006]
@@ -66,7 +65,7 @@ theme = ExtResource("3_ig5kc")
 theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/icon_hover_color = Color(0.19071737, 0.18387169, 0.6847204, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "START
 "
 alignment = 0
@@ -78,7 +77,7 @@ theme = ExtResource("3_ig5kc")
 theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 theme_override_colors/icon_hover_color = Color(0.19071737, 0.18387169, 0.6847204, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "OPCOES
 
 
@@ -91,7 +90,7 @@ theme = ExtResource("3_ig5kc")
 theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 theme_override_colors/icon_hover_color = Color(0.19071737, 0.18387169, 0.6847204, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "CREDITOS
 
 "
@@ -103,7 +102,7 @@ theme = ExtResource("3_ig5kc")
 theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 theme_override_colors/icon_hover_color = Color(0.19071737, 0.18387169, 0.6847204, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "SAIR
 
 

@@ -1,0 +1,41 @@
+{
+	"problema": "Hospital",
+	"descricao": "Banco de palavras da conversa fases/hospital/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"matrícula",
+		"código"
+	],
+	"palavras": [
+		"funcionário",
+		"médico",
+		"enfermeiro",
+		"ala",
+		"leito",
+		"orienta",
+		"tem",
+		"possui",
+		"trabalha em",
+		"preceptor",
+		"residente",
+		"nome",
+		"CRM",
+		"COREN",
+		"número",
+		"tipo"
+	],
+	"extras": [
+		"telefone",
+		"salário",
+		"turno"
+	],
+	"distratores": [
+		"hospital",
+		"paciente",
+		"maca",
+		"remédio",
+		"recepção",
+		"ambulância"
+	]
+}

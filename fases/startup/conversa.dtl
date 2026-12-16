@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Ceo_da_startup rightmost
+Ceo_da_startup: Fala! Somos a Nuvenzinha, uma startup de doze pessoas que vai virar duzentas até o fim do ano. Se o investidor deixar.
+Ceo_da_startup: Preciso de um sistema pra saber quem é quem aqui dentro e em que projeto cada um está. Sinergia, sabe?
+label perguntas_da_startup
+- Como vocês organizam quem responde a quem? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Ceo_da_startup: Cada funcionário tem um chefe, e o chefe também é funcionário daqui. Eu chefio a Paula, a Paula chefia o pessoal do design.
+	jump perguntas_da_startup
+- Todo mundo tem chefe? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Ceo_da_startup: Quase. Eu não tenho, né? Sou o CEO. Fora eu, cada um tem um chefe só, senão vira bagunça.
+	jump perguntas_da_startup
+- E todo mundo chefia alguém? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Ceo_da_startup: Não, a maioria não chefia ninguém. E quem chefia pode ter vários subordinados. A Paula tem cinco.
+	jump perguntas_da_startup
+- O que vocês guardam de cada funcionário? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Ceo_da_startup: A matrícula, o nome e o cargo.
+	jump perguntas_da_startup
+- Como funcionam os projetos? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Ceo_da_startup: Cada projeto tem um código e um nome. Um funcionário participa de vários projetos, e cada projeto tem várias pessoas. Tem gente recém-contratada sem projeto nenhum, mas projeto sem ninguém não existe.
+	jump perguntas_da_startup
+- Já tenho o que preciso.
+Ceo_da_startup: Perfeito. Me manda o diagrama que eu ponho no slide do investidor.

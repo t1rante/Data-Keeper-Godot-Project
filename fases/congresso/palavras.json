@@ -1,0 +1,38 @@
+{
+	"problema": "Congresso",
+	"descricao": "Banco de palavras da conversa fases/congresso/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"código",
+		"número"
+	],
+	"palavras": [
+		"participante",
+		"evento",
+		"minicurso",
+		"inscrição",
+		"inscreve-se em",
+		"escolhe",
+		"nome",
+		"ano",
+		"título",
+		"número de vagas",
+		"número",
+		"data"
+	],
+	"extras": [
+		"e-mail",
+		"telefone",
+		"local"
+	],
+	"distratores": [
+		"congresso",
+		"crachá",
+		"palestrante",
+		"auditório",
+		"certificado",
+		"coffee break"
+	]
+}

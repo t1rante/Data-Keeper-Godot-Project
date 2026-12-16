@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Fala, {nome}! Hotel hoje, de novo sem matéria nova.
+Ana: Tradução\: se errar, não tem desculpa.
+Bruno: Se o hotel tiver sorteio de diária, me inscreve. Eu nunca tirei férias.
+Ana: Você tirou férias em julho.
+Bruno: Fiquei em casa arrumando o armário. Isso não é férias, é mudança.
+- Eu te ajudo a escolher o hotel.
+	Bruno: Com piscina! E café da manhã até meio-dia.
+- E o armário ficou bom?
+	Ana: Ele enfiou tudo debaixo da cama.
+leave Ana
+leave Bruno

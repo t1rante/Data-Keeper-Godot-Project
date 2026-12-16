@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cng5mm6uobj5p"]
 
-[ext_resource type="Texture2D" uid="uid://dvedf8wjqs8dl" path="res://Sprites/Fundo/Rua2.png" id="1_h8ae8"]
+[ext_resource type="Texture2D" uid="uid://dvedf8wjqs8dl" path="res://assets/fundos/Rua2.png" id="1_h8ae8"]
 [ext_resource type="Script" uid="uid://ddrvjhpser5gl" path="res://Script/caminho/cena_caminhada.gd" id="1_uiwi8"]
-[ext_resource type="Texture2D" uid="uid://c3fb2wq45ntgp" path="res://Sprites/Personagens/blonde_man.png" id="2_uiwi8"]
+[ext_resource type="Texture2D" uid="uid://c3fb2wq45ntgp" path="res://assets/personagens/protagonista.png" id="2_uiwi8"]
 
 [sub_resource type="Animation" id="Animation_uiwi8"]
 resource_name = "Andando3"
@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 3.5333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(750, 25), Vector2(-340, 25)]
+"values": [Vector2(1250, 42), Vector2(-567, 42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -44,7 +44,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(750, 0)]
+"values": [Vector2(1250, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -66,7 +66,7 @@ _data = {
 }
 
 [node name="Rua" type="Node2D" unique_id=297310247]
-position = Vector2(370, 421)
+position = Vector2(617, 702)
 script = ExtResource("1_uiwi8")
 animacao = &"Andando3"
 piso = "pedra"
@@ -74,14 +74,14 @@ proxima_cena = "res://Cenas/caminho/escritorio_1.tscn"
 
 [node name="Fundo" type="Sprite2D" parent="." unique_id=247925534]
 texture_filter = 1
-position = Vector2(205.4662, -99.258804)
-scale = Vector2(1.7267652, 2.720161)
+position = Vector2(342, -165)
+scale = Vector2(3, 5)
 texture = ExtResource("1_h8ae8")
 
 [node name="Player" type="Sprite2D" parent="." unique_id=447590586]
 texture_filter = 1
-position = Vector2(750, 0)
-scale = Vector2(6, 6)
+position = Vector2(1250, 0)
+scale = Vector2(10, 10)
 texture = ExtResource("2_uiwi8")
 hframes = 4
 vframes = 8

@@ -1,0 +1,182 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Hotel",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/hotel/conversa.dtl (prática: sem conceito novo). Junta N para N com atributos de relacionamento, mínimo da cardinalidade e atributos composto, multivalorado e derivado. Perto do hóspede, (0,N): tem quarto que nunca foi reservado; perto do quarto, (1,N): todo hóspede tem pelo menos uma reserva. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "hóspede",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada hóspede; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "endereço",
+						"componentes": [
+							{
+								"nome": "rua"
+							},
+							{
+								"nome": "cidade"
+							},
+							{
+								"nome": "país"
+							}
+						]
+					},
+					{
+						"nome": "telefone",
+						"multivalorado": true
+					}
+				]
+			},
+			{
+				"nome": "quarto",
+				"atributos": [
+					{
+						"nome": "número",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada quarto; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "andar"
+					},
+					{
+						"nome": "valor da diária"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "reserva",
+				"sinonimos": [
+					"hospeda-se em"
+				],
+				"id": "R1",
+				"atributosRelacionamento": [
+					{
+						"nome": "data de entrada"
+					},
+					{
+						"nome": "data de saída"
+					},
+					{
+						"nome": "número de noites",
+						"derivado": true,
+						"descricao": "Derivado: sai das duas datas."
+					}
+				],
+				"entidadeOrigem": {
+					"nome": "hóspede",
+					"cardinalidade": "(0,N)"
+				},
+				"entidadeDestino": {
+					"nome": "quarto",
+					"cardinalidade": "(1,N)"
+				}
+			}
+		]
+	},
+	"alternativas": [
+		{
+			"nome": "Modelo Entidade-Relacionamento - Hotel (reserva como agregação)",
+			"descricao": "O mesmo hóspede pode reservar o mesmo quarto de novo: a reserva vira agregação identificada pelo hóspede, pelo quarto e pela data de entrada (P).",
+			"entidades": [
+				{
+					"nome": "hóspede",
+					"atributos": [
+						{
+							"nome": "CPF",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada hóspede; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						},
+						{
+							"nome": "nome"
+						},
+						{
+							"nome": "endereço",
+							"componentes": [
+								{
+									"nome": "rua"
+								},
+								{
+									"nome": "cidade"
+								},
+								{
+									"nome": "país"
+								}
+							]
+						},
+						{
+							"nome": "telefone",
+							"multivalorado": true
+						}
+					]
+				},
+				{
+					"nome": "quarto",
+					"atributos": [
+						{
+							"nome": "número",
+							"opcional": true,
+							"chavePrimaria": true,
+							"descricao": "Identifica cada quarto; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+						},
+						{
+							"nome": "andar"
+						},
+						{
+							"nome": "valor da diária"
+						}
+					]
+				}
+			],
+			"relacionamentos": [
+				{
+					"id": "R1",
+					"nome": "reserva",
+					"sinonimos": [
+						"hospeda-se em"
+					],
+					"entidadeOrigem": {
+						"nome": "hóspede",
+						"cardinalidade": "(0,N)"
+					},
+					"entidadeDestino": {
+						"nome": "quarto",
+						"cardinalidade": "(1,N)"
+					}
+				}
+			],
+			"agregacoes": [
+				{
+					"nome": "reserva",
+					"relacionamento": "R1",
+					"chave": "composta",
+					"atributos": [
+						{
+							"nome": "data de entrada",
+							"chaveParcial": true
+						},
+						{
+							"nome": "data de saída"
+						},
+						{
+							"nome": "número de noites",
+							"derivado": true
+						}
+					]
+				}
+			]
+		}
+	]
+}

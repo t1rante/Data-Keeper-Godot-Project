@@ -8,11 +8,12 @@ extends Control
 ## todos os diálogos do Dialogic (variável {nome}, ver dialogos.gd).
 
 const Saves = preload("res://Script/jogo/saves.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Fluxo = preload("res://Script/jogo/fluxo.gd")
 const Jogo = preload("res://Script/jogo/jogo.gd")
 const Musica = preload("res://Script/jogo/musica.gd")
 
-const FONTE := preload("res://assets/04b_19/04B_19__.TTF")
+const FONTE := preload("res://assets/fontes/04B_19.ttf")
 const COR_DO_CARTAO := Color(0.06666667, 0.02745098, 0.1764706, 1)
 const COR_DO_TITULO := Color(0.4862745, 0.60784316, 1, 1)
 const SEGUNDOS_PARA_CONFIRMAR := 3.0
@@ -22,6 +23,7 @@ var _painel_do_nome: Control = null  # aberto pelo NOVO JOGO
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	Musica.tocar(Musica.MENU)  # a música do menu continua (vinda do título, não recomeça)
 	%Voltar.pressed.connect(voltar)
 	montar()
@@ -44,7 +46,7 @@ func _input(event: InputEvent) -> void:
 
 
 func voltar() -> void:
-	get_tree().change_scene_to_file(Fluxo.CENA_TITULO)
+	get_tree().change_scene_to_file(Fluxo.CENA_MODOS)
 
 
 func montar() -> void:
@@ -80,11 +82,11 @@ func pedir_nome(numero: int) -> void:
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	painel.add_child(centro)
 	var cartao := _cartao_vazio()
-	cartao.custom_minimum_size = Vector2(560, 0)
+	cartao.custom_minimum_size = Vector2(933, 0)
 	cartao.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	centro.add_child(cartao)
 	var coluna := VBoxContainer.new()
-	coluna.add_theme_constant_override("separation", 12)
+	coluna.add_theme_constant_override("separation", 20)
 	cartao.add_child(coluna)
 	coluna.add_child(_rotulo("ARQUIVO %d   NOVO JOGO" % numero, 24, COR_DO_TITULO, FONTE))
 	coluna.add_child(_rotulo("Como você quer ser chamado nos diálogos?", 20, Color(0.91, 0.93, 1)))
@@ -93,8 +95,8 @@ func pedir_nome(numero: int) -> void:
 	campo.name = "Nome"
 	campo.max_length = Jogo.TAMANHO_DO_NOME
 	campo.placeholder_text = "Seu nome"
-	campo.add_theme_font_size_override("font_size", 26)
-	campo.custom_minimum_size = Vector2(0, 52)
+	campo.add_theme_font_size_override("font_size", 44)
+	campo.custom_minimum_size = Vector2(0, 87)
 	campo.select_all_on_focus = true
 	coluna.add_child(campo)
 	var aviso := _rotulo("Até %d letras. Dá para usar acentos." % Jogo.TAMANHO_DO_NOME, 14, Color(0.85, 0.88, 1, 0.7))
@@ -102,7 +104,7 @@ func pedir_nome(numero: int) -> void:
 	coluna.add_child(aviso)
 
 	var botoes := HBoxContainer.new()
-	botoes.add_theme_constant_override("separation", 10)
+	botoes.add_theme_constant_override("separation", 17)
 	coluna.add_child(botoes)
 	var comecar := _botao("COMECAR")
 	comecar.name = "Comecar"
@@ -158,22 +160,24 @@ func _cartao_vazio() -> PanelContainer:
 	var cartao := PanelContainer.new()
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = COR_DO_CARTAO
-	estilo.set_corner_radius_all(12)
-	estilo.set_content_margin_all(18)
+	estilo.set_corner_radius_all(6)
+	estilo.corner_detail = 1  # canto em degrau: pixel
+	estilo.anti_aliasing = false
+	estilo.set_content_margin_all(30)
 	estilo.border_color = Color(0.3150174, 0.44430792, 1, 1)
-	estilo.set_border_width_all(4)
-	estilo.border_width_bottom = 8
-	cartao.add_theme_stylebox_override("panel", estilo)
+	estilo.set_border_width_all(6)
+	estilo.border_width_bottom = 14
+	Molduras.aplicar(cartao, "panel", estilo)
 	return cartao
 
 
 func _cartao(resumo: Dictionary) -> PanelContainer:
 	var cartao := _cartao_vazio()
-	cartao.custom_minimum_size = Vector2(500, 200)
+	cartao.custom_minimum_size = Vector2(833, 333)
 	cartao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var coluna := VBoxContainer.new()
-	coluna.add_theme_constant_override("separation", 6)
+	coluna.add_theme_constant_override("separation", 10)
 	cartao.add_child(coluna)
 	coluna.add_child(_rotulo("ARQUIVO %d" % resumo.numero, 24, COR_DO_TITULO, FONTE))
 	if resumo.vazio:
@@ -189,7 +193,7 @@ func _cartao(resumo: Dictionary) -> PanelContainer:
 	coluna.add_child(espaco)
 
 	var botoes := HBoxContainer.new()
-	botoes.add_theme_constant_override("separation", 10)
+	botoes.add_theme_constant_override("separation", 17)
 	coluna.add_child(botoes)
 	var jogar_botao := _botao("NOVO JOGO" if resumo.vazio else "CONTINUAR")
 	jogar_botao.pressed.connect(jogar.bind(resumo.numero))
@@ -209,18 +213,20 @@ func _botao(texto: String) -> Button:
 	botao.focus_mode = Control.FOCUS_NONE
 	botao.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	botao.add_theme_font_override("font", FONTE)
-	botao.add_theme_font_size_override("font_size", 18)
+	botao.add_theme_font_size_override("font_size", 32)
 	botao.add_theme_color_override("font_color", COR_DO_TITULO)
 	botao.add_theme_color_override("font_hover_color", Color(0.95, 0.95, 0.95))
 	for estado in [["normal", Color(0.16, 0.12, 0.36)], ["hover", Color(0.3150174, 0.44430792, 1)], ["pressed", Color(0.2, 0.3, 0.8)]]:
 		var estilo := StyleBoxFlat.new()
 		estilo.bg_color = estado[1]
-		estilo.set_corner_radius_all(10)
-		estilo.content_margin_left = 16
-		estilo.content_margin_right = 16
-		estilo.content_margin_top = 8
-		estilo.content_margin_bottom = 6
-		botao.add_theme_stylebox_override(estado[0], estilo)
+		estilo.set_corner_radius_all(6)
+		estilo.corner_detail = 1
+		estilo.anti_aliasing = false
+		estilo.content_margin_left = 27
+		estilo.content_margin_right = 27
+		estilo.content_margin_top = 13
+		estilo.content_margin_bottom = 10
+		Molduras.aplicar(botao, estado[0], estilo)
 	return botao
 
 

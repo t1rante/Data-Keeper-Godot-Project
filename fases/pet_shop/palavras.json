@@ -1,0 +1,38 @@
+{
+	"problema": "Pet shop",
+	"descricao": "Banco de palavras da conversa fases/pet_shop/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"código"
+	],
+	"palavras": [
+		"dono",
+		"pet",
+		"serviço",
+		"tem",
+		"possui",
+		"recebe",
+		"usa",
+		"nome",
+		"telefone",
+		"espécie",
+		"raça",
+		"preço",
+		"data"
+	],
+	"extras": [
+		"porte",
+		"idade",
+		"e-mail"
+	],
+	"distratores": [
+		"pet shop",
+		"banho",
+		"tosa",
+		"coleira",
+		"ração",
+		"veterinário"
+	]
+}

@@ -1,0 +1,106 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Locadora de carros",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/locadora/conversa.dtl (agregação com chave composta). O aluguel é o cliente com aquele carro, e é ele que recebe multas: agregação em volta do 'aluga'. Cliente e carro se repetem (o mesmo cliente aluga o mesmo carro de novo), então o aluguel é identificado pelas chaves deles junto com a data de retirada: atributo da agregação com P. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "cliente",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada cliente; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "carro",
+				"atributos": [
+					{
+						"nome": "placa",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada carro; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "modelo"
+					}
+				]
+			},
+			{
+				"nome": "multa",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada multa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "valor"
+					},
+					{
+						"nome": "motivo"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "aluga",
+				"sinonimos": [
+					"loca",
+					"aluguel"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "cliente",
+					"cardinalidade": "N"
+				},
+				"entidadeDestino": {
+					"nome": "carro",
+					"cardinalidade": "M"
+				}
+			},
+			{
+				"id": "R2",
+				"nome": "recebe",
+				"descricao": "O aluguel (agregação) recebe as multas.",
+				"participantes": [
+					{
+						"nome": "aluguel",
+						"cardinalidade": "(1,1)"
+					},
+					{
+						"nome": "multa",
+						"cardinalidade": "(0,N)"
+					}
+				]
+			}
+		],
+		"agregacoes": [
+			{
+				"nome": "aluguel",
+				"relacionamento": "R1",
+				"chave": "composta",
+				"atributos": [
+					{
+						"nome": "data de retirada",
+						"chaveParcial": true,
+						"descricao": "Parte da chave: com o cliente e o carro, diz qual aluguel é."
+					},
+					{
+						"nome": "data de devolução",
+						"chaveParcial": false
+					}
+				],
+				"descricao": "Chave composta (P): cliente + carro + data de retirada."
+			}
+		]
+	}
+}

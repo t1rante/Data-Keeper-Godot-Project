@@ -1,0 +1,46 @@
+{
+	"problema": "Transportadora",
+	"descricao": "Banco de palavras da conversa fases/transportadora/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CNH",
+		"placa",
+		"código",
+		"CPF",
+		"CNPJ"
+	],
+	"palavras": [
+		"motorista",
+		"caminhão",
+		"rota",
+		"encomenda",
+		"pessoa",
+		"empresa",
+		"cliente",
+		"viagem",
+		"percorre",
+		"leva",
+		"envia",
+		"manda",
+		"nome",
+		"modelo",
+		"origem",
+		"destino",
+		"peso",
+		"data"
+	],
+	"extras": [
+		"telefone",
+		"endereço",
+		"valor do frete"
+	],
+	"distratores": [
+		"transportadora",
+		"galpão",
+		"pedágio",
+		"combustível",
+		"estrada",
+		"caixa"
+	]
+}

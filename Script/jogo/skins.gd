@@ -1,10 +1,10 @@
 extends RefCounted
 ## Skins do protagonista. Não existe sprite por skin: o sprite é sempre o da
-## caminhada (Sprites/Personagens/blonde_man.png), em todas as cenas, e a skin
+## caminhada (assets/personagens/protagonista.png), em todas as cenas, e a skin
 ## troca cores dele por um shader de troca de paleta. Assim a roupa comprada
 ## aparece na casa, nas cinco cenas de caminhada e na prévia da loja.
 ##
-## O retrato dos diálogos (Sprites/Personagens/Player.png) é pintado, com muitos
+## O retrato dos diálogos (assets/personagens/retratos/Player.png) é pintado, com muitos
 ## tons: lá a jaqueta é marcada por uma máscara (Player_mascara_jaqueta.png) e o
 ## shader do retrato põe nela o tom da cor "jaqueta" da skin, guardando a luz e
 ## a sombra da pintura. acompanhar_retratos() veste o retrato sempre que o
@@ -17,7 +17,7 @@ extends RefCounted
 ##
 ## Uso: Skins.aplicar(sprite) em qualquer CanvasItem que desenhe esse sprite.
 
-const MASCARA_DO_RETRATO := preload("res://Sprites/Personagens/Player_mascara_jaqueta.png")
+const MASCARA_DO_RETRATO := preload("res://assets/personagens/retratos/Player_mascara_jaqueta.png")
 ## Cor média (h, s, v) da jaqueta do retrato original, medida dentro da máscara.
 const JAQUETA_DO_RETRATO := Vector3(0.02, 0.887, 0.569)
 ## Identificador do protagonista no Dialogic (Timeline/Character/Player.dch).
@@ -26,7 +26,7 @@ const PERSONAGEM_DO_RETRATO := "Player"
 const Jogo = preload("res://Script/jogo/jogo.gd")
 const Catalogo = preload("res://Script/jogo/catalogo.gd")
 
-const SPRITE := preload("res://Sprites/Personagens/blonde_man.png")
+const SPRITE := preload("res://assets/personagens/protagonista.png")
 ## Cores do sprite original, por parte (12 cores ao todo; estas são as trocáveis).
 const CORES_DO_SPRITE := {
 	"jaqueta": Color("e83b3b"),

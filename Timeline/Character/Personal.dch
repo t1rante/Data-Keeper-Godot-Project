@@ -1,0 +1,31 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.85, 0.15, 0.15, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "Default",
+&"description": "Cliente do dia (fases/). Retrato provisório: ferramentas/gerar_retratos_dos_clientes.py.",
+&"display_name": "Dono da academia",
+&"mirror": false,
+&"nicknames": ["Cliente"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Default": {
+"export_overrides": {
+"image": "\"res://assets/personagens/retratos/Personal.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.45,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

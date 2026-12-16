@@ -1,0 +1,35 @@
+{
+	"problema": "Startup",
+	"descricao": "Banco de palavras da conversa fases/startup/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"matrícula",
+		"código"
+	],
+	"palavras": [
+		"funcionário",
+		"projeto",
+		"chefia",
+		"lidera",
+		"participa",
+		"trabalha em",
+		"chefe",
+		"subordinado",
+		"nome",
+		"cargo"
+	],
+	"extras": [
+		"e-mail",
+		"salário",
+		"data de admissão"
+	],
+	"distratores": [
+		"startup",
+		"CEO",
+		"investidor",
+		"reunião",
+		"diretoria",
+		"escritório"
+	]
+}

@@ -1,0 +1,13 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Coé, {nome}! Hoje a cliente é síndica de prédio. Respeita, que síndica manda mais que prefeito.
+Ana: O Bruno perdeu a vaga da garagem numa assembleia. Por um voto.
+Bruno: Foi golpe! Votaram enquanto eu tava no banheiro!
+- Quem votou contra?
+	Ana: Eu não moro lá. Mas votaria.
+- Que injustiça, Bruno.
+	Bruno: Finalmente alguém do meu lado nessa empresa!
+Ana: Ela é do tipo que sabe quem tem vaga e quem não tem. De cabeça.
+leave Ana
+leave Bruno

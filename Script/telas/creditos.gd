@@ -5,11 +5,11 @@ extends CanvasLayer
 ## Para mudar os créditos, edite EQUIPE: cada grupo tem um título (na fonte
 ## 04B_19, então sem acento) e uma lista de [nome, função]. A Isha (a gata, voz
 ## dos miados) está no ELENCO. Nomes e funções usam
-## a fonte padrão e podem ter acento.
+## a fonte do tema (Pixelify Sans) e podem ter acento.
 
 signal fechou
 
-const FONTE_DOS_TITULOS := preload("res://assets/04b_19/04B_19__.TTF")
+const FONTE_DOS_TITULOS := preload("res://assets/fontes/04B_19.ttf")
 const EQUIPE := [
 	{"grupo": "ORIENTACAO", "cor": Color("ffd84d"), "pessoas": [
 		["Leonardo Tortoro Pereira", "Orientador"],
@@ -30,7 +30,9 @@ const COR_DO_GRUPO := Color(0.4862745, 0.60784316, 1, 1)
 const COR_DO_NOME := Color(0.96, 0.96, 1, 1)
 
 
+const Molduras = preload("res://Script/jogo/molduras.gd")
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_montar()
 	%Voltar.pressed.connect(fechar)
@@ -62,19 +64,19 @@ func _montar() -> void:
 	for grupo in EQUIPE:
 		if %Equipe.get_child_count() > 0:  # respiro entre os grupos
 			var espaco := Control.new()
-			espaco.custom_minimum_size = Vector2(0, 6)
+			espaco.custom_minimum_size = Vector2(0, 10)
 			%Equipe.add_child(espaco)
 		var titulo := _rotulo(grupo.grupo, 18, COR_DO_GRUPO)
 		titulo.add_theme_font_override("font", FONTE_DOS_TITULOS)
 		%Equipe.add_child(titulo)
 		var grade := GridContainer.new()
 		grade.columns = 2
-		grade.add_theme_constant_override("h_separation", 24)
-		grade.add_theme_constant_override("v_separation", 4)
+		grade.add_theme_constant_override("h_separation", 40)
+		grade.add_theme_constant_override("v_separation", 7)
 		%Equipe.add_child(grade)
 		for pessoa in grupo.pessoas:
 			var nome := _rotulo(pessoa[0], 19, COR_DO_NOME)
-			nome.custom_minimum_size = Vector2(300, 0)
+			nome.custom_minimum_size = Vector2(500, 0)
 			grade.add_child(nome)
 			var funcao := _rotulo(pessoa[1], 16, grupo.cor)
 			funcao.size_flags_horizontal = Control.SIZE_EXPAND_FILL

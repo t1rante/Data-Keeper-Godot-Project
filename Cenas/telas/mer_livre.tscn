@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/telas/mer_livre.gd" id="1_escolha"]
+[ext_resource type="Script" path="res://Script/telas/texto_adesivo.gd" id="2_adesivo"]
+[ext_resource type="FontFile" path="res://assets/fontes/04B_19.ttf" id="3_04b"]
+
+[sub_resource type="StyleBoxFlat" id="Botao_normal"]
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
+bg_color = Color(0.066763654, 0.029276408, 0.1771138, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Botao_hover"]
+content_margin_left = 37
+content_margin_top = 20
+content_margin_right = 37
+content_margin_bottom = 17
+bg_color = Color(0.3150174, 0.44430792, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
+
+[node name="MerLivre" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_escolha")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4862745, 0.60784316, 1, 1)
+
+[node name="Titulo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 67
+offset_top = 33
+offset_right = 767
+offset_bottom = 167
+mouse_filter = 2
+script = ExtResource("2_adesivo")
+texto = "MER LIVRE"
+tamanho_da_fonte = 84
+
+[node name="Subtitulo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 783
+offset_top = 73
+offset_right = 1853
+offset_bottom = 133
+theme_override_colors/font_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
+theme_override_fonts/font = ExtResource("3_04b")
+theme_override_font_sizes/font_size = 32
+text = "MONTE QUALQUER DIAGRAMA, DO SEU JEITO"
+vertical_alignment = 1
+
+[node name="Topo" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80
+offset_top = 197
+offset_right = 1840
+offset_bottom = 277
+theme_override_constants/separation = 24
+
+[node name="Rolagem" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 80
+offset_top = 309
+offset_right = 1840
+offset_bottom = 941
+horizontal_scroll_mode = 0
+
+[node name="Lista" type="VBoxContainer" parent="Rolagem"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Voltar" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80
+offset_top = 973
+offset_right = 367
+offset_bottom = 1050
+tooltip_text = "Voltar à escolha do modo (Esc)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("3_04b")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("Botao_normal")
+theme_override_styles/hover = SubResource("Botao_hover")
+text = "VOLTAR"
+
+[node name="Aviso" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 400
+offset_top = 973
+offset_right = 1840
+offset_bottom = 1050
+theme_override_colors/font_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
