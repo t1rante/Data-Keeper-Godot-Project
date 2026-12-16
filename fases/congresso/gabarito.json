@@ -1,0 +1,108 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Congresso",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/congresso/conversa.dtl (agregação com chave própria). A inscrição é o participante naquele evento, e é ela que escolhe minicursos: agregação em volta do 'inscreve-se em'. Cada inscrição tem um número próprio, que sozinho identifica a inscrição: atributo da agregação com C. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "participante",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada participante; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "evento",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada evento; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "ano"
+					}
+				]
+			},
+			{
+				"nome": "minicurso",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada minicurso; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "título"
+					},
+					{
+						"nome": "número de vagas"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "inscreve-se em",
+				"sinonimos": [
+					"inscreve",
+					"inscrição"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "participante",
+					"cardinalidade": "N"
+				},
+				"entidadeDestino": {
+					"nome": "evento",
+					"cardinalidade": "M"
+				}
+			},
+			{
+				"id": "R2",
+				"nome": "escolhe",
+				"descricao": "A inscrição (agregação) escolhe minicursos.",
+				"participantes": [
+					{
+						"nome": "inscrição",
+						"cardinalidade": "(0,N)"
+					},
+					{
+						"nome": "minicurso",
+						"cardinalidade": "(0,N)"
+					}
+				]
+			}
+		],
+		"agregacoes": [
+			{
+				"nome": "inscrição",
+				"relacionamento": "R1",
+				"chave": "propria",
+				"atributos": [
+					{
+						"nome": "número",
+						"chavePrimaria": true,
+						"descricao": "Chave própria da inscrição: sozinho já diz qual é."
+					},
+					{
+						"nome": "data"
+					}
+				],
+				"descricao": "Chave própria (C): o número da inscrição identifica sozinho."
+			}
+		]
+	}
+}

@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Mecanico rightmost
+Mecanico: Opa! Não repara na graxa. Oficina do Zé, conserto carro desde o tempo da manivela.
+Mecanico: Quero um cadastro dos veículos que passam aqui e de quem é dono de cada um.
+label perguntas_da_oficina
+- Quem costuma ser dono dos veículos? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Mecanico: Depende. Às vezes é uma pessoa, às vezes é uma empresa\: a van da padaria, a frota da escola.
+	jump perguntas_da_oficina
+- O que vocês guardam da pessoa e da empresa? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Mecanico: Da pessoa, o CPF e o nome. Da empresa, o CNPJ e o nome.
+	jump perguntas_da_oficina
+- Pessoa e empresa têm alguma coisa em comum no cadastro? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Mecanico: Quase nada! Nome as duas têm, mas uma é pelo CPF e a outra pelo CNPJ, cada uma do seu jeito. O que junta as duas é que podem ser donas de veículo. Pra mim, o proprietário é isso\: ou uma pessoa, ou uma empresa.
+	jump perguntas_da_oficina
+- Um proprietário pode ter vários veículos? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Mecanico: Pode. A padaria tem quatro vans! Mas cada veículo tem um proprietário só, o que está no documento. E proprietário só entra no cadastro junto com um veículo.
+	jump perguntas_da_oficina
+- E do veículo? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Mecanico: A placa e o modelo. O resto eu descubro levantando o capô.
+	jump perguntas_da_oficina
+- Entendi tudo.
+Mecanico: Valeu! Qualquer barulho estranho no diagrama, traz aqui. E manda um abraço pro Bruno. Fala pra ele que poste não anda.

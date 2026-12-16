@@ -1,0 +1,32 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Produtora rightmost
+Produtora: Alô, som, um, dois! Ah, oi. Sou da Produtora Barulho Bom. A gente organiza festival e aluga equipamento de som.
+Produtora: Preciso controlar quais bandas tocam em quais festivais e o equipamento de cada show.
+label perguntas_da_produtora
+- Uma banda toca em mais de um festival? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Produtora: Claro! E cada festival tem várias bandas.
+	jump perguntas_da_produtora
+- O que vocês guardam de cada apresentação? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Produtora: O horário em que a banda sobe no palco. O resto do festival eu sei de cor.
+	jump perguntas_da_produtora
+- O equipamento é da banda ou do festival? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Produtora: Nenhum dos dois! É de cada apresentação. A banda Trovão no festival de Verão usou duas caixas e um microfone. A mesma Trovão no festival de Inverno usou outra coisa.
+	jump perguntas_da_produtora
+- Uma banda toca mais de uma vez no mesmo festival? | [if {perguntou.p6} == false]
+	set {perguntou.p6} = true
+	Produtora: Não, uma vez só por festival. Então a banda e o festival já dizem qual apresentação é.
+	jump perguntas_da_produtora
+- Um equipamento vai pra várias apresentações? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Produtora: Vai, a gente reaproveita tudo. E cada apresentação usa vários. Toda apresentação usa alguma coisa, mas tem equipamento novo que nem saiu da caixa ainda.
+	jump perguntas_da_produtora
+- E os dados da banda, do festival e do equipamento? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Produtora: Da banda, o código, o nome e o estilo. Do festival, o código, o nome e a cidade. Do equipamento, o número de série e o tipo.
+	jump perguntas_da_produtora
+- Pode deixar comigo.
+Produtora: Show! Depois você vem no festival, eu te ponho no camarim.

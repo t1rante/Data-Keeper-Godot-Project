@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Coé, {nome}! Hoje é locadora de carro. O dono é amigo do meu pai, então nada de vergonha.
+Ana: A vergonha é sempre sua, Bruno. Ninguém mais passa.
+Bruno: Ele já me alugou um carro. Devolvi sem nenhum arranhão!
+Ana: E com o tanque vazio, o banco cheio de areia e uma multa.
+- E de quem foi a multa?
+	Bruno: Do aluguel! Ou seja, de ninguém.
+	Ana: Do aluguel em que o Bruno estava dirigindo.
+- O carro acelerou sozinho?
+	Ana: Igual ao poste que andou.
+leave Ana
+leave Bruno

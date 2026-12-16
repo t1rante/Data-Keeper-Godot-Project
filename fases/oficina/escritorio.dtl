@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Coé, {nome}! Hoje é oficina mecânica. O Zé consertou meu carro ano passado, gente finíssima.
+Ana: Conta por que o carro foi parar na oficina.
+Bruno: A gente não fala do carro.
+Ana: Ele bateu num poste. O poste estava parado, Bruno. Poste costuma ficar parado.
+Bruno: O poste que veio pra cima!
+- Poste não anda, Bruno.
+	Bruno: Aquele andou. Eu vi.
+- Acontece com todo mundo.
+	Ana: Não acontece, não.
+leave Ana
+leave Bruno

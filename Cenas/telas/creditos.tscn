@@ -2,45 +2,51 @@
 
 [ext_resource type="Script" path="res://Script/telas/creditos.gd" id="1_creditos"]
 [ext_resource type="Script" path="res://Script/telas/texto_adesivo.gd" id="2_adesivo"]
-[ext_resource type="FontFile" path="res://assets/04b_19/04B_19__.TTF" id="3_04b"]
+[ext_resource type="FontFile" path="res://assets/fontes/04B_19.ttf" id="3_04b"]
 
 [sub_resource type="StyleBoxFlat" id="Painel"]
-content_margin_left = 36.0
-content_margin_top = 22.0
-content_margin_right = 36.0
-content_margin_bottom = 24.0
+content_margin_left = 60
+content_margin_top = 37
+content_margin_right = 60
+content_margin_bottom = 40
 bg_color = Color(0.06666667, 0.02745098, 0.1764706, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 8
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 14
 border_color = Color(0.3150174, 0.44430792, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_normal"]
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
+content_margin_left = 30
+content_margin_top = 17
+content_margin_right = 30
+content_margin_bottom = 13
 bg_color = Color(0.16, 0.12, 0.36, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="Botao_hover"]
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
+content_margin_left = 30
+content_margin_top = 17
+content_margin_right = 30
+content_margin_bottom = 13
 bg_color = Color(0.3150174, 0.44430792, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
 
 [node name="Creditos" type="CanvasLayer"]
 process_mode = 3
@@ -61,31 +67,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -250.0
-offset_right = 360.0
-offset_bottom = 250.0
+offset_left = -600
+offset_top = -417
+offset_right = 600
+offset_bottom = 417
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Painel")
 
 [node name="Coluna" type="VBoxContainer" parent="Painel"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 20
 
 [node name="Titulo" type="Control" parent="Painel/Coluna"]
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 87)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("2_adesivo")
 texto = "CREDITOS"
-tamanho_da_fonte = 36
+tamanho_da_fonte = 60
 
 [node name="Equipe" type="VBoxContainer" parent="Painel/Coluna"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 13
 
 [node name="Espaco" type="Control" parent="Painel/Coluna"]
 layout_mode = 2
@@ -102,7 +108,7 @@ theme_override_colors/font_color = Color(0.4862745, 0.60784316, 1, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_04b")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("Botao_normal")
 theme_override_styles/hover = SubResource("Botao_hover")
 theme_override_styles/pressed = SubResource("Botao_hover")

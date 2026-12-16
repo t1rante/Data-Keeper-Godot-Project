@@ -1,0 +1,8 @@
+# Tutorial do dia 5: a Ana explica entidade fraca, relacionamento identificador e chave parcial.
+Ana: Tem coisa que só existe no cadastro por causa de outra, e só dá pra saber qual é junto com ela. Isso é entidade fraca.
+Ana: No quadro, a fraca tem contorno duplo\: seleciona e aperta F. O losango que liga a fraca à entidade de que ela depende também leva F\: é o relacionamento identificador.
+Ana: E a chave? A fraca tem um atributo que sozinho repete, mas junto com a chave da outra entidade identifica. Isso é chave parcial\: sublinhado tracejado, tecla P.
+Ana: Cria esse atributo, seleciona e aperta P.
+# espera: bloco_marcado parcial
+Ana: Isso. Entidade fraca não tem chave própria, então C nela não vale. A chave inteira é a da outra entidade mais a parcial.
+Ana: E perto da entidade de que a fraca depende, a cardinalidade é sempre (1,1)\: a fraca não existe sem ela.

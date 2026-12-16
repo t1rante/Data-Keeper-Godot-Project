@@ -19,6 +19,8 @@ extends RefCounted
 const Jogo = preload("res://Script/jogo/jogo.gd")
 const Fases = preload("res://Script/jogo/fases.gd")
 const Skins = preload("res://Script/jogo/skins.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
+const ItensDoEscritorio = preload("res://Script/escritorio/itens_do_escritorio.gd")
 
 const INICIO_DO_CLIENTE := "inicio_da_conversa_com_o_cliente"
 const PERGUNTAS := 8
@@ -26,6 +28,34 @@ const PERSONAGEM_DO_JOGADOR := "Player"
 
 static var _ligado := false
 static var _gravando := false
+
+## O jogo é feito em Full HD (1920x1080, tiles de 32x32). O layout padrão do
+## Dialogic (addon) vem com medidas pensadas para uma tela menor: quando ele é
+## criado, estas propriedades dele recebem os valores em Full HD. O addon não muda.
+const LAYOUT_EM_FULL_HD := {
+	"global_font_size": 30,
+}
+const CAMADAS_EM_FULL_HD := {
+	"text_size": 26,
+	"box_size": Vector2(928, 192),           # 29 x 6 tiles
+	"box_margin_bottom": 32,
+	"name_label_custom_font_size": 26,
+	"next_indicator_size": Vector2(32, 32),
+	"next_indicator_position_offset": Vector2(-40, -40),
+	"boxes_v_separation": 16,
+	"font_size_custom": 28,
+	# Molduras pixel, como as dos menus e modais do jogo (assets/dialogo/), sem a
+	# tinta preta que o addon aplica por cima.
+	"box_panel": "res://assets/interface/dialogo/caixa_de_texto.tres",
+	"box_color_use_global": false,
+	"box_color_custom": Color.WHITE,
+	"name_label_box_panel": "res://assets/interface/dialogo/caixa_do_nome.tres",
+	"name_label_box_use_global_color": false,
+	"name_label_box_modulate": Color.WHITE,
+	"boxes_stylebox_normal": "res://assets/interface/dialogo/escolha.tres",
+	"boxes_stylebox_hovered": "res://assets/interface/dialogo/escolha_em_foco.tres",
+	"boxes_stylebox_focused": "res://assets/interface/dialogo/escolha_em_foco.tres",
+}
 
 
 ## Antes de qualquer conversa: o nome do jogador, as perguntas zeradas, o
@@ -44,6 +74,61 @@ static func preparar() -> void:
 		dialogic.Choices.choice_selected.connect(func(info: Dictionary): _ouvir_escolha(info))
 		dialogic.signal_event.connect(func(argumento): _ouvir_sinal(argumento))
 		dialogic.timeline_ended.connect(func(): _gravando = false)
+		dialogic.Styles.style_changed.connect(func(_info: Dictionary): _layout_em_full_hd())
+		dialogic.Backgrounds.background_changed.connect(func(_info: Dictionary): _fundos_em_pixel())
+	_layout_em_full_hd()
+
+
+## Passa o layout do Dialogic (se já existe) para as medidas de Full HD, uma vez.
+static func _layout_em_full_hd() -> void:
+	var dialogic = _dialogic()
+	var layout: Node = dialogic.Styles.get_layout_node() if dialogic else null
+	if not is_instance_valid(layout) or layout.has_meta("full_hd"):
+		return
+	layout.set_meta("full_hd", true)
+	_aplicar(layout, LAYOUT_EM_FULL_HD)
+	if layout.has_method("get_layers"):
+		for camada in layout.get_layers():
+			_aplicar(camada, CAMADAS_EM_FULL_HD)
+	Molduras.pixelizar(layout)  # caixa de texto, nome e escolhas em pixel art
+
+
+## As camadas do Dialogic aplicam os painéis delas depois de criadas (e de novo
+## quando o estilo muda): a cada fala, o que voltou a ser liso vira pixel art de novo.
+## A conversão fica guardada (molduras.gd), então isso custa pouco.
+static func _molduras_do_layout() -> void:
+	var dialogic = _dialogic()
+	var layout: Node = dialogic.Styles.get_layout_node() if dialogic else null
+	if is_instance_valid(layout):
+		Molduras.pixelizar(layout)
+	_fundos_em_pixel()
+
+
+## Os fundos (Sprites/Fundo/) são pixel art: o Dialogic desenha cada um num
+## SubViewport com o filtro padrão do projeto (suave), que borra os pixels ao
+## ampliar. Aqui o viewport do fundo passa a "nearest" (só ele: os retratos, que
+## são reduzidos, continuam suaves). Chamado a cada troca de fundo e a cada fala.
+static func _fundos_em_pixel() -> void:
+	var dialogic = _dialogic()
+	if dialogic == null or not dialogic.is_inside_tree():
+		return
+	for suporte in dialogic.get_tree().get_nodes_in_group("dialogic_background_holders"):
+		for viewport in suporte.find_children("*", "SubViewport", true, false):
+			viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+		# O fundo do escritório mostra os itens comprados para ele (itens_do_escritorio.gd).
+		for imagem in suporte.find_children("*", "TextureRect", true, false):
+			if imagem.texture and imagem.texture.resource_path == ItensDoEscritorio.FUNDO:
+				ItensDoEscritorio.colocar(imagem)
+
+
+static func _aplicar(no: Node, valores: Dictionary) -> void:
+	var mudou := false
+	for propriedade in valores:
+		if propriedade in no:
+			no.set(propriedade, valores[propriedade])
+			mudou = true
+	if mudou and no.has_method("apply_export_overrides"):
+		no.apply_export_overrides()
 
 
 ## Começa o dia de trabalho da fase `id`: escritório e cliente, emendados.
@@ -75,6 +160,7 @@ static func _ouvir_sinal(argumento) -> void:
 
 
 static func _ouvir_fala(info: Dictionary) -> void:
+	_molduras_do_layout()
 	if not _gravando:
 		return
 	var texto := str(info.get("text", "")).strip_edges()

@@ -1,0 +1,7 @@
+# Tutorial da locadora: a Ana explica a agregação com chave composta.
+Ana: Terceiro jeito de identificar uma agregação\: quando o mesmo par se repete.
+Ana: No losango, cada par aparece uma vez só. Quando o par se repete, as chaves das duas entidades não bastam\: alguma coisa tem que separar uma vez da outra.
+Ana: O atributo que entra nessa chave fica com P, a chave parcial, igual à do pet shop\: sozinho não identifica, junto com as entidades identifica.
+Ana: Liga esse atributo na agregação, seleciona e aperta P.
+# espera: bloco_marcado parcial
+Ana: Isso. E o que se liga ao par liga na agregação.

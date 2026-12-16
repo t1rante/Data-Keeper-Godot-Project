@@ -1,0 +1,11 @@
+# Tutorial do dia 3: a Ana explica o mínimo da cardinalidade (participação) e o 1 para 1.
+Ana: Lembra do primeiro número do (min,max)? Aquele que eu disse que ficava pra outro dia. Chegou o dia.
+Ana: Perto de cada entidade, o mínimo diz se a outra ponta pode ficar sem ela. 0 = pode não ter nenhum. 1 = tem pelo menos um.
+Ana: Pensa na loja\: todo pedido é de um cliente? Então perto do cliente o mínimo é 1. Tem cliente cadastrado que nunca comprou? Então perto do pedido o mínimo é 0.
+Ana: Quando é obrigatório, a participação é total. Quando pode faltar, é parcial. Mesma coisa, nome chique.
+Ana: Truque pra conferir\: lê cada ponta como frase. Um pedido é feito por um e só um cliente\: (1,1) perto do cliente.
+Ana: Um cliente faz de zero a vários pedidos\: (0,N) perto do pedido. Se a frase soar errada pro cliente, a cardinalidade tá errada.
+Ana: Liga um losango e dá dois cliques na caixinha do número\: abre um menu com os quatro jeitos e o que cada um significa. Escolhe um.
+# espera: cardinalidade_trocada
+Ana: Isso. E quando cada lado tem no máximo um do outro, é 1 nas duas pontas\: 1 para 1. Existe, eu juro.
+Ana: Hoje o Verificar confere os dois números de cada ponta. Pensa antes de clicar.

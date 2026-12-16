@@ -1,7 +1,7 @@
-[background arg="res://Sprites/Fundo/Escritorio_dentro2.png" fade="0.0"]
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
 join Player leftmost
 join Bibliotecario rightmost
-Bibliotecario: Bom dia! Você é o especialista em bancos de dados? Muito prazer.
+Bibliotecario: Bom dia! Fala baixinho, por favor, que tem gente lendo. Você é o especialista em bancos de dados? Muito prazer.
 Bibliotecario: Abri uma biblioteca e anoto tudo em planilhas: os livros, os autores, quem levou o quê... Já está virando uma bagunça.
 label perguntas_da_biblioteca
 - Um livro pode ter mais de um autor? | [if {perguntou.p1} == false]
@@ -19,7 +19,7 @@ label datas_da_biblioteca
 - Além da data do empréstimo, tem outras datas importantes? | [if {perguntou.p3} == false]
 	set {perguntou.p3} = true
 	Bibliotecario: Tem! A previsão de devolução, que eu combino na hora, e a data em que o livro realmente voltou.
-	Bibliotecario: Essas datas são de cada empréstimo, viu? O mesmo livro tem datas diferentes cada vez que sai.
+	Bibliotecario: Essas datas são de cada empréstimo, viu? O mesmo livro tem datas diferentes cada vez que sai. E ninguém pega o mesmo livro duas vezes. Releitura, aqui, é raridade. Uma tristeza.
 	jump datas_da_biblioteca
 - Certo, já tenho o suficiente.
-Bibliotecario: Ótimo! Estou contando com você.
+Bibliotecario: Ótimo! E devolve o diagrama no prazo, hein. Eu cobro multa.

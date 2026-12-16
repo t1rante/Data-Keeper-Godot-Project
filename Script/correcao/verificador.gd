@@ -20,9 +20,13 @@ const PESOS_PADRAO := {
 	"atributo": 1.0,        # atributo no dono certo
 	"relacionamento": 1.0,  # nome do relacionamento
 	"participacao": 1.0,    # cada entidade que o relacionamento liga
-	"cardinalidade": 1.0,   # cada ponta do relacionamento
-	"marcacao": 1.0,        # chave, derivado, multivalorado, entidade fraca, identificador
-	"especializacao": 1.0,  # cada entidade ligada à especialização (e o rótulo, se houver)
+	"cardinalidade": 1.0,   # máximo de cada ponta do relacionamento (1 ou N)
+	"minimo": 1.0,          # mínimo de cada ponta, quando o gabarito diz: 0 ou 1 (participação)
+	"papel": 1.0,           # papel de cada ponta, quando o gabarito diz (autorrelacionamento)
+	"chave": 1.0,           # cada entidade com chave (a fraca, com chave parcial)
+	"marcacao": 1.0,        # derivado, multivalorado, entidade fraca, identificador
+	"especializacao": 1.0,  # cada entidade ligada à especialização e cada restrição (t/p, x/c)
+	"uniao": 1.0,           # cada entidade ligada à união (categoria)
 	"agregacao": 1.0,       # a agregação e a ligação com o relacionamento que ela envolve
 	"extra": 1.0,           # penalidade por bloco ou ligação além do modelo
 	"notacao": 1.0,         # penalidade por ligação que a notação não permite
@@ -34,8 +38,12 @@ const REGRAS_PADRAO := {
 	"atributosExtras": "avisar",  # atributo a mais: "avisar" (não desconta) ou "penalizar"
 }
 ## Ordem das partes no relatório.
-const CATEGORIAS := ["Entidades", "Atributos", "Relacionamentos", "Cardinalidades", "Marcações",
-		"Especializações", "Agregações", "Itens a mais", "Notação"]
+const CATEGORIAS := ["Entidades", "Atributos", "Chaves", "Relacionamentos", "Cardinalidades", "Marcações",
+		"Especializações", "Uniões", "Agregações", "Itens a mais", "Notação"]
+## Palavras que nunca identificam sozinhas (o corretor de chaves usa para provar
+## que uma chave não serve). O gabarito pode acrescentar outras em
+## "correcao": {"naoIdentificam": [...]}.
+const ARQUIVO_DAS_CHAVES := "res://dados/chaves.json"
 const SEPARADOR := "---------------------------------------------"
 const CORES := {"bom": "#7bd88f", "medio": "#ffd866", "ruim": "#ff8a7a", "apagado": "#a0a0a0"}
 
@@ -70,11 +78,16 @@ static func avaliar(diagrama: Dictionary, gabarito: Dictionary) -> Dictionary:
 
 	var pesos := PESOS_PADRAO.duplicate()
 	var regras := REGRAS_PADRAO.duplicate()
+	var chaves := palavras_que_nao_identificam()
+	regras["naoIdentificam"] = chaves.naoIdentificam
+	regras["naoIdentificamComeco"] = chaves.comecamCom
 	var ajustes = gabarito.get("correcao", {})
 	if ajustes is Dictionary:
 		for chave in ajustes:
 			if chave == "pesos" and ajustes.pesos is Dictionary:
 				pesos.merge(ajustes.pesos, true)
+			elif chave == "naoIdentificam" and ajustes[chave] is Array:
+				regras.naoIdentificam = regras.naoIdentificam + ajustes[chave]
 			elif regras.has(chave):
 				regras[chave] = ajustes[chave]
 
@@ -86,6 +99,18 @@ static func avaliar(diagrama: Dictionary, gabarito: Dictionary) -> Dictionary:
 		if melhor.is_empty() or resultado.porcentagem > melhor.porcentagem + 0.001:
 			melhor = resultado
 	return melhor
+
+
+## {"naoIdentificam": [...], "comecamCom": [...]} de dados/chaves.json (vazio se não houver).
+static func palavras_que_nao_identificam() -> Dictionary:
+	var lidas = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO_DAS_CHAVES)) \
+			if FileAccess.file_exists(ARQUIVO_DAS_CHAVES) else null
+	var resultado := {"naoIdentificam": [], "comecamCom": []}
+	if lidas is Dictionary:
+		for chave in resultado:
+			if lidas.get(chave) is Array:
+				resultado[chave] = lidas[chave].map(func(p): return str(p))
+	return resultado
 
 
 ## Texto do resultado; com `bbcode`, para um RichTextLabel (cores e tabela).
@@ -189,8 +214,9 @@ static func perdas_por_categoria(resultado: Dictionary) -> Array:
 
 
 ## Nomes que o jogador precisa usar para resolver o modelo principal do
-## gabarito: entidades (inclusive as só citadas em relacionamentos), atributos
-## não opcionais, relacionamentos sem "nomeLivre" e rótulos de especialização.
+## gabarito: entidades (inclusive as só citadas em relacionamentos e uniões),
+## atributos não opcionais, relacionamentos sem "nomeLivre", papéis das pontas e
+## rótulos de especialização que não são letras de restrição (t/p, x/c).
 ## [{"tipo", "nome", "aceitos"}], sem repetir nome.
 static func nomes_exigidos(gabarito: Dictionary) -> Array:
 	var modelo = gabarito.get("diagrama", {})
@@ -224,6 +250,8 @@ static func nomes_exigidos(gabarito: Dictionary) -> Array:
 		for ponta in pontas:
 			if ponta is Dictionary or ponta is String:
 				anotar.call("entidades", ponta)
+			if ponta is Dictionary and str(ponta.get("papel", "")).strip_edges() != "":
+				anotar.call("papeis", ponta.papel)
 		if relacionamento.get("nomeLivre", false) != true:
 			anotar.call("relacionamentos", relacionamento)
 		anotar_atributos.call(relacionamento.get("atributosRelacionamento", relacionamento.get("atributos", [])), anotar_atributos)
@@ -232,13 +260,20 @@ static func nomes_exigidos(gabarito: Dictionary) -> Array:
 			anotar.call("entidades", especializacao.get("entidadePai", ""))
 			for filha in especializacao.get("entidadesFilhas", []):
 				anotar.call("entidades", filha)
-			if str(especializacao.get("nome", "")) != "":
+			if str(especializacao.get("nome", "")) != "" and Correcao._restricoes_do_rotulo(str(especializacao.nome)).is_empty():
 				anotar.call("especializacoes", especializacao)
-	# Agregações e participantes que são agregação não precisam de nome.
+	for uniao in modelo.get("unioes", []):
+		if uniao is Dictionary:
+			anotar.call("entidades", uniao.get("categoria", ""))
+			for superclasse in uniao.get("superclasses", []):
+				anotar.call("entidades", superclasse)
+	# Agregações e participantes que são agregação não precisam de nome; os
+	# atributos delas, sim.
 	var agregacoes := []
 	for agregacao in modelo.get("agregacoes", []):
 		if agregacao is Dictionary:
 			agregacoes.append(str(agregacao.get("nome", "")).strip_edges())
+			anotar_atributos.call(agregacao.get("atributos", []), anotar_atributos)
 	return nomes.filter(func(n): return n.tipo != "entidades" or n.nome not in agregacoes)
 
 

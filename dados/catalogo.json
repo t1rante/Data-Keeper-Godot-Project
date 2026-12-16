@@ -1,5 +1,5 @@
 {
-	"descricao": "Catálogo da loja do computador da casa. tipo: skin, movel ou decoracao. lugar: onde o item fica na casa (um item equipado por lugar; skin usa o lugar 'skin'). preco em reais. Skins: 'cores' troca partes do sprite da caminhada (jaqueta, jaqueta_sombra, camisa, calca, calca_sombra, cabelo, cabelo_sombra, cabelo_brilho, pele, pele_sombra; ver Script/jogo/skins.gd). Móveis e decoração: 'cor' é o placeholder até a arte ficar pronta.",
+	"descricao": "Catálogo da loja do computador da casa. tipo: skin, movel, decoracao (quarto) ou escritorio. lugar: onde o item fica (um item equipado por lugar; skin usa o lugar 'skin'; os lugares do quarto estão em LUGARES, home.gd, e os do escritório em LUGARES_DO_ESCRITORIO, itens_do_escritorio.gd). preco em reais. Skins: 'cores' troca partes do sprite da caminhada (jaqueta, jaqueta_sombra, camisa, calca, calca_sombra, cabelo, cabelo_sombra, cabelo_brilho, pele, pele_sombra; ver Script/jogo/skins.gd). Os outros itens ainda não têm arte: 'cor' é a do bloco que aparece no lugar.",
 	"itens": [
 		{
 			"id": "skin_padrao",
@@ -133,6 +133,198 @@
 			"preco": 70,
 			"cor": "#ffd84d",
 			"descricao": "A Isha agradece."
+		},
+		{
+			"id": "skin_moletom_unesp",
+			"tipo": "skin",
+			"lugar": "skin",
+			"nome": "Moletom da UNESP",
+			"preco": 120,
+			"descricao": "Usado em toda prova. Dá sorte (não comprovado).",
+			"cores": {
+				"jaqueta": "#1d4e9e",
+				"jaqueta_sombra": "#12336b"
+			}
+		},
+		{
+			"id": "violao",
+			"tipo": "decoracao",
+			"lugar": "instrumento",
+			"nome": "Violão",
+			"preco": 220,
+			"cor": "#c8823c",
+			"descricao": "Três acordes e muita coragem. Toca Legião às três da manhã."
+		},
+		{
+			"id": "guitarra",
+			"tipo": "decoracao",
+			"lugar": "instrumento",
+			"nome": "Guitarra elétrica",
+			"preco": 380,
+			"cor": "#d63a3a",
+			"descricao": "Distorção no volume 11. Os vizinhos adoram."
+		},
+		{
+			"id": "teclado_musical",
+			"tipo": "decoracao",
+			"lugar": "instrumento",
+			"nome": "Teclado musical",
+			"preco": 300,
+			"cor": "#ececec",
+			"descricao": "Cinco oitavas e um botão de samba que ninguém resiste."
+		},
+		{
+			"id": "flamula_unesp",
+			"tipo": "decoracao",
+			"lugar": "quadro",
+			"nome": "Flâmula da UNESP",
+			"preco": 40,
+			"cor": "#1d4e9e",
+			"descricao": "Lembrança da calourada. Ainda tem tinta do trote no canto."
+		},
+		{
+			"id": "retrato_da_isha",
+			"tipo": "decoracao",
+			"lugar": "quadro",
+			"nome": "Retrato da Isha",
+			"preco": 35,
+			"cor": "#e0a96d",
+			"descricao": "Pintado com muito amor e pouca técnica. Ela posou por três segundos."
+		},
+		{
+			"id": "poster_normalizados",
+			"tipo": "decoracao",
+			"lugar": "parede",
+			"nome": "Pôster: Os Normalizados",
+			"preco": 55,
+			"cor": "#ff9f43",
+			"descricao": "A banda que só toca na terceira forma normal. Turnê sem redundância."
+		},
+		{
+			"id": "poster_select",
+			"tipo": "decoracao",
+			"lugar": "parede",
+			"nome": "Pôster SELECT * FROM sonhos",
+			"preco": 50,
+			"cor": "#2ecc71",
+			"descricao": "Sem WHERE: quer todos."
+		},
+		{
+			"id": "luminaria_de_lava",
+			"tipo": "decoracao",
+			"lugar": "mesa_do_quarto",
+			"nome": "Luminária de lava",
+			"preco": 65,
+			"cor": "#ff5e9e",
+			"descricao": "Hipnotiza enquanto o diagrama não fecha."
+		},
+		{
+			"id": "caneca_pibic",
+			"tipo": "decoracao",
+			"lugar": "mesa_do_quarto",
+			"nome": "Caneca do PIBIC",
+			"preco": 25,
+			"cor": "#f7d046",
+			"descricao": "Café de iniciação científica. Bolsa não inclusa."
+		},
+		{
+			"id": "pato_de_borracha",
+			"tipo": "decoracao",
+			"lugar": "mesa_do_quarto",
+			"nome": "Pato de borracha",
+			"preco": 20,
+			"cor": "#ffe14d",
+			"descricao": "Explique o bug para ele. Funciona."
+		},
+		{
+			"id": "quadro_branco",
+			"tipo": "escritorio",
+			"lugar": "escritorio_parede",
+			"nome": "Quadro branco com MER",
+			"preco": 140,
+			"cor": "#e8edf2",
+			"descricao": "Para explicar cardinalidade para o Bruno. De novo."
+		},
+		{
+			"id": "poster_keep_calm",
+			"tipo": "escritorio",
+			"lugar": "escritorio_parede",
+			"nome": "Pôster Keep Calm and Normalize",
+			"preco": 45,
+			"cor": "#c0392b",
+			"descricao": "Primeira, segunda, terceira forma. Respira."
+		},
+		{
+			"id": "diploma_unesp",
+			"tipo": "escritorio",
+			"lugar": "escritorio_parede_dir",
+			"nome": "Diploma da UNESP",
+			"preco": 90,
+			"cor": "#d4af37",
+			"descricao": "Moldura dourada. A Ana finge que não viu."
+		},
+		{
+			"id": "relogio_de_parede",
+			"tipo": "escritorio",
+			"lugar": "escritorio_parede_dir",
+			"nome": "Relógio de parede",
+			"preco": 35,
+			"cor": "#ecf0f1",
+			"descricao": "Agora dá para saber a que horas o café acaba."
+		},
+		{
+			"id": "gato_da_sorte",
+			"tipo": "escritorio",
+			"lugar": "escritorio_janela",
+			"nome": "Gato da sorte",
+			"preco": 55,
+			"cor": "#f5f5f5",
+			"descricao": "Acena para os clientes. A Isha não gostou da concorrência."
+		},
+		{
+			"id": "trofeu_mer_do_mes",
+			"tipo": "escritorio",
+			"lugar": "escritorio_janela",
+			"nome": "Troféu MER do mês",
+			"preco": 75,
+			"cor": "#f1c40f",
+			"descricao": "Concedido pela Ana. Uma vez. Por engano."
+		},
+		{
+			"id": "caneca_preta",
+			"tipo": "escritorio",
+			"lugar": "escritorio_mesa",
+			"nome": "Caneca preta",
+			"preco": 30,
+			"cor": "#2b2b2b",
+			"descricao": "Preta, igual à alma da Ana. Ela aprovou."
+		},
+		{
+			"id": "mini_cacto",
+			"tipo": "escritorio",
+			"lugar": "escritorio_mesa",
+			"nome": "Mini cacto",
+			"preco": 25,
+			"cor": "#27ae60",
+			"descricao": "A única planta que sobrevive ao ar-condicionado."
+		},
+		{
+			"id": "cafeteira",
+			"tipo": "escritorio",
+			"lugar": "escritorio_mesa_dir",
+			"nome": "Cafeteira",
+			"preco": 150,
+			"cor": "#7f5539",
+			"descricao": "Para o café do escritório não acabar às nove."
+		},
+		{
+			"id": "boneco_do_bruno",
+			"tipo": "escritorio",
+			"lugar": "escritorio_mesa_dir",
+			"nome": "Boneco do Bruno",
+			"preco": 60,
+			"cor": "#3498db",
+			"descricao": "Edição limitada: vem com o carro e o poste."
 		}
 	]
 }

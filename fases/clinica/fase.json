@@ -1,6 +1,6 @@
 {
 	"nome": "Clínica",
 	"cliente": "o médico da clínica",
-	"pagamento": 180,
+	"pagamento": 400,
 	"descricao": "Pagamento: reais que o cliente paga por um diagrama 100% certo; nota menor recebe a mesma fração."
 }

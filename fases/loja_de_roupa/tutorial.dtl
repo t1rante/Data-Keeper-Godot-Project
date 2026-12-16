@@ -2,20 +2,32 @@
 # Cada "# espera:" para as falas e espera o jogador fazer algo no quadro
 # (formato em Script/quadro/tutorial_do_quadro.gd e fases/COMO_ESCREVER_CONVERSAS.md).
 Ana: Tá, {nome}. O Bruno pediu pra eu te mostrar o quadro. Então vamos acabar logo com isso.
-Ana: Abre a primeira aba da direita, a dos post-its. O azul é a Entidade. Entidade é uma coisa que o sistema guarda\: cliente, pedido, produto.
+Ana: Isso aqui é a planta do banco de dados. Antes de construir, a gente desenha o que o sistema vai guardar. Igual planta de casa, só que sem banheiro.
+Ana: Abre a primeira aba da direita, a dos post-its. O azul é a Entidade\: um tipo de coisa que o sistema guarda, e que tem vários. Cada cliente, cada pedido, cada produto.
+Ana: Pra achar as entidades, pensa no que a cliente quer guardar e que existe em quantidade. Os substantivos da conversa costumam entregar.
 Ana: Clica no post-it azul. Vai, eu espero. Sou ótima esperando.
 # espera: bloco_criado entidade
 Ana: Uau. Um retângulo. Emocionante.
 Ana: Agora dá um nome pra ele. Segunda aba, o banco de palavras\: arrasta a palavra até o bloco. Ninguém digita nada aqui.
 # espera: bloco_nomeado entidade
-Ana: Tá vendo esse post-it verde escrito Atributo? Ele vira uma elipse, e ela que vai ditar os campos com as informações de um elemento.
-Ana: Isso quer dizer que um Cliente, nosso elemento, vai ter uma informação dele, que é o seu e-mail, por exemplo. Deu pra entender?
-Ana: Aff, não gosto dessa cara....\
+Ana: Tá vendo esse post-it verde escrito Atributo? Ele vira uma elipse, e cada elipse é uma informação que a entidade guarda.
+Ana: Um carro tem placa, cor e modelo\: cada um é um atributo do carro. Deu pra entender?
+Ana: Aff, não gosto dessa cara...\
 Se vira aí\: cria um atributo e liga ele numa entidade. Clica em um, depois no outro.
 # espera: blocos_ligados atributo
 Ana: Olha só. Aprende rápido. Não espalha.
+Ana: E se bater a dúvida entre entidade e atributo\: atributo é uma característica de alguma coisa. Se a coisa tem dados dela mesma, ela é entidade. A cor é do carro. O carro não é da cor.
+Ana: Agora a parte que todo mundo esquece\: a chave. Toda entidade precisa de um atributo que nunca se repete, pra saber qual cliente é qual.
+Ana: Nome não serve, tem um monte de Maria por aí. As fichas azuis do banco são identificadores\: o id serve pra qualquer entidade, e o CPF serve pro cliente.
+Ana: Liga um identificador numa entidade, clica nele e aperta C. O nome fica sublinhado.
+# espera: bloco_marcado chave
+Ana: Isso. Entidade sem chave tira nota. E não adianta sublinhar qualquer coisa\: se der pra provar que repete, tipo cor ou preço, o Verificar pega.
 Ana: O losango rosa é o Relacionamento\: o verbo entre duas entidades. Cliente FAZ pedido.
-Ana: Liga o losango nas duas entidades. Clique direito na linha troca a cardinalidade\: 1, N, M. Um cliente faz vários pedidos? Então é 1 de um lado e N do outro.
+Ana: Liga o losango nas duas entidades. Clique direito na linha troca a cardinalidade\: (1,1), (0,1), (1,N), (0,N).
+Ana: Ou dá dois cliques na caixinha do número e escolhe num menu. Preguiça também é método.
+Ana: O segundo número é o máximo. Um cliente faz vários pedidos? Então do lado do pedido o máximo é N. O primeiro é o mínimo, mas ele fica pra outro dia\: por enquanto o Verificar só olha o máximo.
+Ana: E pergunta sempre nos dois sentidos\: um cliente, quantos pedidos? Um pedido, quantos clientes? Cada resposta vai perto da entidade que você contou.
 # espera: blocos_ligados relacionamento
 Ana: Esqueceu o que a cliente falou? A terceira aba guarda a conversa. Só o que você ouviu, então, se não perguntou... problema seu.
-Ana: Quando terminar, aperta Verificar. Eu vou estar ali fingindo que trabalho.
+Ana: Quando terminar, aperta Verificar. Se não der 100%, ele diz o que faltou\: volta pro quadro, arruma e verifica de novo antes de entregar.
+Ana: Eu vou estar ali fingindo que trabalho.

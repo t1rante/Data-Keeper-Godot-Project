@@ -11,6 +11,7 @@ extends CanvasLayer
 signal fechou
 
 const Configuracoes = preload("res://Script/jogo/configuracoes.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Musica = preload("res://Script/jogo/musica.gd")
 const Sons = preload("res://Script/jogo/sons.gd")
 
@@ -27,6 +28,7 @@ var _bipe: AudioStreamPlayer
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	process_mode = Node.PROCESS_MODE_ALWAYS  # funciona com o jogo pausado (menu de pausa)
 	_bipe = AudioStreamPlayer.new()
 	add_child(_bipe)

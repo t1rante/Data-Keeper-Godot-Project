@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bqbfoxn25tv5h" path="res://Script/quadro/bloco.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/quadro/uniao.png" id="2_forma"]
+
+[node name="Uniao" type="Node2D"]
+script = ExtResource("1_script")
+tipo_objeto = "unioes"
+formato = 2
+tamanho = Vector2(64, 64)
+tamanho_nome = Vector2(40, 32)
+
+[node name="Forma" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_forma")

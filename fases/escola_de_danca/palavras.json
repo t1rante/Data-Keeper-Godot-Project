@@ -1,0 +1,39 @@
+{
+	"problema": "Escola de dança",
+	"descricao": "Banco de palavras da conversa fases/escola_de_danca/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"código"
+	],
+	"palavras": [
+		"pessoa",
+		"aluno",
+		"professor",
+		"turma",
+		"ministra",
+		"ensina",
+		"frequenta",
+		"participa",
+		"nome",
+		"telefone",
+		"nível",
+		"salário",
+		"estilo",
+		"horário"
+	],
+	"extras": [
+		"e-mail",
+		"data de nascimento",
+		"endereço"
+	],
+	"distratores": [
+		"escola",
+		"palco",
+		"figurino",
+		"samba",
+		"tango",
+		"recepção"
+	]
+}

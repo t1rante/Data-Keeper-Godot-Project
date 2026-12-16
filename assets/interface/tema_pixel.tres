@@ -1,0 +1,65 @@
+[gd_resource type="Theme" format=3 uid="uid://bgbo8qjuwna1v"]
+
+[ext_resource type="FontFile" uid="uid://c78bokqqko6rc" path="res://assets/fontes/PixelifySans.ttf" id="1_pixelify"]
+[ext_resource type="FontFile" uid="uid://cupsc82rfdqda" path="res://assets/fontes/PressStart2P-Regular.ttf" id="2_ps2p"]
+
+[sub_resource type="StyleBoxFlat" id="Botao_padrao"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0666667, 0.027451, 0.188235, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.313726, 0.443137, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="FontVariation" id="Fonte_negrito"]
+fallbacks = Array[Font]([ExtResource("2_ps2p")])
+base_font = ExtResource("1_pixelify")
+variation_opentype = {
+2003265652: 700
+}
+opentype_features = {
+1818847073: 0
+}
+
+[sub_resource type="StyleBoxFlat" id="Dica_fundo"]
+content_margin_left = 13.0
+content_margin_top = 10.0
+content_margin_right = 13.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0666667, 0.027451, 0.188235, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.560784, 0.690196, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="FontVariation" id="Fonte_texto"]
+fallbacks = Array[Font]([ExtResource("2_ps2p")])
+base_font = ExtResource("1_pixelify")
+opentype_features = {
+1818847073: 0
+}
+
+[resource]
+default_font = SubResource("Fonte_texto")
+default_font_size = 28
+Button/styles/normal = SubResource("Botao_padrao")
+RichTextLabel/fonts/bold_font = SubResource("Fonte_negrito")
+TooltipLabel/colors/font_color = Color(0.85098, 0.894118, 1, 1)
+TooltipPanel/styles/panel = SubResource("Dica_fundo")

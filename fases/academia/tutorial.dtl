@@ -1,0 +1,8 @@
+# Tutorial do dia 4: a Ana explica atributo composto, multivalorado e derivado.
+Ana: Hoje os atributos têm personalidade. Pior que gente.
+Ana: Dado que o cliente quer em partes separadas é atributo composto\: as partes são atributos ligados no atributo, não na entidade.
+Ana: Dado que vem mais de um por pessoa é multivalorado\: contorno duplo. Cria o atributo, seleciona e aperta M.
+# espera: bloco_marcado multivalorado
+Ana: Dado que ninguém digita, porque sai de outro, é derivado\: contorno tracejado, tecla D. O sistema calcula.
+# espera: bloco_marcado derivado
+Ana: E chave? Multivalorado e derivado nunca servem. Procura o dado que nunca repete.

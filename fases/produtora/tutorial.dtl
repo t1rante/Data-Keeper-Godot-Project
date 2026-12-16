@@ -1,0 +1,7 @@
+# Tutorial da produtora: a Ana apresenta a agregação (identificada pelas entidades).
+Ana: Às vezes uma coisa não se liga a uma entidade, mas a um relacionamento inteiro\: àquele par, junto.
+Ana: Só que losango não liga em losango. Então a gente embrulha o relacionamento numa agregação\: o post-it lilás. Ela vira um bloco que pode participar de outro relacionamento.
+Ana: Cria a agregação e liga no losango que ela embrulha.
+# espera: bloco_criado agregacao
+Ana: Depois, o que se liga ao par liga na agregação. E o que é do par pode ficar no losango de dentro.
+Ana: E a chave? Se o par nunca se repete, as chaves das duas entidades já dizem qual é. A agregação não precisa de chave própria. Nas próximas duas fases isso muda.

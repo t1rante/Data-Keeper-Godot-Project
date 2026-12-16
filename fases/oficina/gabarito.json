@@ -1,0 +1,91 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Oficina mecânica",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/oficina/conversa.dtl (dia 10: união, ou categoria). O proprietário é uma pessoa ou uma empresa, que não têm nada em comum (chaves diferentes, CPF e CNPJ): união, e não especialização. Quem possui o veículo é o proprietário. A categoria herda a chave e não precisa de uma.",
+		"entidades": [
+			{
+				"nome": "pessoa",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada pessoa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "empresa",
+				"atributos": [
+					{
+						"nome": "CNPJ",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada empresa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "proprietário",
+				"sinonimos": [
+					"dono"
+				],
+				"descricao": "Categoria (união): é uma pessoa ou uma empresa. Herda a chave delas.",
+				"atributos": []
+			},
+			{
+				"nome": "veículo",
+				"atributos": [
+					{
+						"nome": "placa",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada veículo; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "modelo"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "possui",
+				"sinonimos": [
+					"tem"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "proprietário",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "veículo",
+					"cardinalidade": "(1,N)"
+				}
+			}
+		],
+		"unioes": [
+			{
+				"categoria": {
+					"nome": "proprietário"
+				},
+				"superclasses": [
+					{
+						"nome": "pessoa"
+					},
+					{
+						"nome": "empresa"
+					}
+				]
+			}
+		]
+	}
+}

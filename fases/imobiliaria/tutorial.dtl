@@ -1,0 +1,8 @@
+# Tutorial da imobiliária: a Ana apresenta a especialização (total e exclusiva).
+Ana: Quando várias coisas são tipos de uma só, o que todas têm fica na de cima, e cada tipo guarda só o que é dele.
+Ana: Isso é especialização\: o triângulo amarelo. Liga ele na entidade de cima e nos tipos. Cada tipo herda a chave da de cima, então não precisa de chave própria.
+Ana: O triângulo tem duas letras. T troca total ou parcial\: total quando tudo o que está em cima é algum dos tipos, parcial quando pode ter um que não é nenhum.
+Ana: Cria o triângulo, seleciona e aperta T.
+# espera: bloco_marcado completude
+Ana: E X troca exclusiva ou compartilhada. Exclusiva, ou disjunta, quando nada é dois tipos ao mesmo tempo. Compartilhada, ou sobreposta, quando pode ser.
+Ana: As duas letras saem da conversa com o cliente. Amanhã tem triângulo de novo, e eu quero ver você perguntar.

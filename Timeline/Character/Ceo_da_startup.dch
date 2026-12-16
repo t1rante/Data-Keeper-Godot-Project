@@ -1,0 +1,31 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(0.2, 0.4, 0.9, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "",
+"suffix": ""
+},
+&"default_portrait": "Default",
+&"description": "Cliente do dia (fases/). Retrato provisório: ferramentas/gerar_retratos_dos_clientes.py.",
+&"display_name": "CEO da startup",
+&"mirror": false,
+&"nicknames": ["Cliente"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Default": {
+"export_overrides": {
+"image": "\"res://assets/personagens/retratos/Ceo_da_startup.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.45,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

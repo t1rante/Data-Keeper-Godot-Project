@@ -1,0 +1,80 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Autoescola",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/autoescola/conversa.dtl (dia 7: relacionamento ternário). A aula só existe com aluno, instrutor e carro juntos: um losango ligado nos três. O mesmo trio se repete, então o losango guarda um resumo por trio: o número de aulas e a data da última (uma aula por vez pediria a agregação com P, do dia 13). Três losangos de dois perdem qual aluno usou qual carro com qual instrutor. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "aluno",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada aluno; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "instrutor",
+				"atributos": [
+					{
+						"nome": "registro",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada instrutor; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "carro",
+				"atributos": [
+					{
+						"nome": "placa",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada carro; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "modelo"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"id": "R1",
+				"nome": "aula",
+				"descricao": "Ternário: cada combinação de dois se encontra em várias aulas com o terceiro.",
+				"participantes": [
+					{
+						"nome": "aluno",
+						"cardinalidade": "N"
+					},
+					{
+						"nome": "instrutor",
+						"cardinalidade": "N"
+					},
+					{
+						"nome": "carro",
+						"cardinalidade": "N"
+					}
+				],
+				"atributosRelacionamento": [
+					{
+						"nome": "número de aulas"
+					},
+					{
+						"nome": "data da última aula"
+					}
+				]
+			}
+		]
+	}
+}

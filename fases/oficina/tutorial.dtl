@@ -1,0 +1,6 @@
+# Tutorial do dia 10: a Ana explica a união (categoria).
+Ana: Quando as entidades são tipos de uma mesma coisa, com a chave em comum, é especialização, o triângulo da escola de dança.
+Ana: Mas às vezes uma entidade é uma coisa OU outra, e essas outras não são tipos de uma coisa só\: cada uma tem a sua chave. Isso é união, também chamada de categoria.
+Ana: No quadro é o post-it da União\: o círculo com U. Cria um e liga nas entidades de origem e na categoria.
+# espera: bloco_criado uniao
+Ana: A categoria herda a chave de quem ela for, então não precisa de chave própria. E o que é da categoria liga na categoria, não nas entidades de origem.

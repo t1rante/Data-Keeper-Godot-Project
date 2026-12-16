@@ -1,27 +1,30 @@
 extends CanvasLayer
 ## Loja do computador de casa (Cenas/home/loja_do_computador.tscn): skins,
-## móveis e decoração do catálogo (dados/catalogo.json), pagos com o dinheiro
-## do trabalho. Comprar já equipa; móveis e decoração podem ser guardados; skin
+## móveis e decoração do quarto e coisas para o escritório, do catálogo
+## (dados/catalogo.json), pagos com o dinheiro do trabalho. Cada aba é um tipo
+## do catálogo (o nome do botão, em minúsculas). Comprar já equipa; móveis e decoração podem ser guardados; skin
 ## sempre tem uma em uso. As regras ficam em jogo.gd; aqui só a tela.
 ## A prévia da skin é o próprio sprite da caminhada com as cores dela (skins.gd);
-## móveis e decoração ainda não têm arte: a prévia é a cor do item.
+## os outros itens ainda não têm arte: a prévia é a cor do item.
 ## Esc ou X fecham.
 
 signal fechou
 
 const Jogo = preload("res://Script/jogo/jogo.gd")
+const Molduras = preload("res://Script/jogo/molduras.gd")
 const Catalogo = preload("res://Script/jogo/catalogo.gd")
 const PixelArt = preload("res://Script/home/pixel_art.gd")
 const Skins = preload("res://Script/jogo/skins.gd")
 
 const COR_DO_CARTAO := Color(0.16, 0.12, 0.36, 1)
 const COR_DO_TEXTO := Color(0.91, 0.93, 1, 1)
-const FONTE := preload("res://assets/04b_19/04B_19__.TTF")
+const FONTE := preload("res://assets/fontes/04B_19.ttf")
 
 var tipo := "skin"
 
 
 func _ready() -> void:
+	Molduras.pixelizar(self)  # molduras dos menus em pixel art (molduras.gd)
 	%Fechar.pressed.connect(fechar)
 	for aba in %Abas.get_children():
 		aba.pressed.connect(mostrar_tipo.bind(str(aba.name).to_lower()))
@@ -73,22 +76,24 @@ func _cartao(item: Dictionary) -> PanelContainer:
 	var cartao := PanelContainer.new()
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = COR_DO_CARTAO
-	estilo.set_corner_radius_all(8)
-	estilo.set_content_margin_all(10)
+	estilo.set_corner_radius_all(4)
+	estilo.corner_detail = 1  # canto em degrau: pixel
+	estilo.anti_aliasing = false
+	estilo.set_content_margin_all(17)
 	if Jogo.equipado(item.id):
 		estilo.border_color = Color("5cfff1")
-		estilo.set_border_width_all(3)
-	cartao.add_theme_stylebox_override("panel", estilo)
-	cartao.custom_minimum_size = Vector2(272, 150)
+		estilo.set_border_width_all(4)
+	Molduras.aplicar(cartao, "panel", estilo)
+	cartao.custom_minimum_size = Vector2(453, 250)
 
 	var linha := HBoxContainer.new()
-	linha.add_theme_constant_override("separation", 12)
+	linha.add_theme_constant_override("separation", 20)
 	cartao.add_child(linha)
 	linha.add_child(_previa(item))
 
 	var coluna := VBoxContainer.new()
 	coluna.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	coluna.add_theme_constant_override("separation", 4)
+	coluna.add_theme_constant_override("separation", 7)
 	linha.add_child(coluna)
 	coluna.add_child(_rotulo(item.nome, 15, Color.WHITE))
 	var descricao := _rotulo(str(item.get("descricao", "")), 12, Color(COR_DO_TEXTO, 0.75))
@@ -102,7 +107,7 @@ func _cartao(item: Dictionary) -> PanelContainer:
 	botao.focus_mode = Control.FOCUS_NONE
 	botao.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	botao.add_theme_font_override("font", FONTE)
-	botao.add_theme_font_size_override("font_size", 16)
+	botao.add_theme_font_size_override("font_size", 28)
 	botao.add_theme_color_override("font_color", Color(0.4862745, 0.60784316, 1))
 	botao.add_theme_color_override("font_hover_color", Color(0.95, 0.95, 0.95))
 	botao.add_theme_color_override("font_disabled_color", Color(0.4862745, 0.60784316, 1, 0.35))
@@ -110,10 +115,12 @@ func _cartao(item: Dictionary) -> PanelContainer:
 			["pressed", Color(0.2, 0.3, 0.8)], ["disabled", Color(0.24, 0.19, 0.5, 0.45)]]:
 		var fundo := StyleBoxFlat.new()
 		fundo.bg_color = estado[1]
-		fundo.set_corner_radius_all(8)
-		fundo.content_margin_top = 6
-		fundo.content_margin_bottom = 4
-		botao.add_theme_stylebox_override(estado[0], fundo)
+		fundo.set_corner_radius_all(4)
+		fundo.corner_detail = 1
+		fundo.anti_aliasing = false
+		fundo.content_margin_top = 10
+		fundo.content_margin_bottom = 7
+		Molduras.aplicar(botao, estado[0], fundo)
 	if not Jogo.tem(item.id):
 		botao.text = "COMPRAR"
 		botao.disabled = preco > Jogo.centavos
@@ -144,17 +151,17 @@ func _previa(item: Dictionary) -> Control:
 		sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sprite.custom_minimum_size = Vector2(96, 96)  # 3x o quadro de 32 px: pixel nítido
+		sprite.custom_minimum_size = Vector2(160, 160)  # 5x o quadro de 32 px: pixel nítido
 		return sprite
 	var previa := Control.new()
-	previa.custom_minimum_size = Vector2(64, 96)
+	previa.custom_minimum_size = Vector2(107, 160)
 	previa.draw.connect(_desenhar_previa.bind(previa, item))
 	return previa
 
 
 func _desenhar_previa(previa: Control, item: Dictionary) -> void:
 	var cor := Color(item.get("cor", "#b07cff"))
-	var caixa := Rect2(4, 20, 56, 56)
+	var caixa := Rect2(7, 33, 93, 93)
 	previa.draw_rect(caixa, cor)
-	previa.draw_rect(Rect2(caixa.position.x, caixa.end.y - 6, caixa.size.x, 6), cor.darkened(0.3))
-	previa.draw_rect(caixa, PixelArt.TINTA, false, 3.0)
+	previa.draw_rect(Rect2(caixa.position.x, caixa.end.y - 10, caixa.size.x, 10), cor.darkened(0.3))
+	previa.draw_rect(caixa, PixelArt.TINTA, false, 5.0)

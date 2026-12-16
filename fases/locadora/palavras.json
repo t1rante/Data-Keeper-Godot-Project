@@ -1,0 +1,39 @@
+{
+	"problema": "Locadora de carros",
+	"descricao": "Banco de palavras da conversa fases/locadora/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"placa",
+		"código"
+	],
+	"palavras": [
+		"cliente",
+		"carro",
+		"multa",
+		"aluguel",
+		"aluga",
+		"loca",
+		"recebe",
+		"nome",
+		"modelo",
+		"valor",
+		"motivo",
+		"data de retirada",
+		"data de devolução"
+	],
+	"extras": [
+		"telefone",
+		"cor",
+		"ano"
+	],
+	"distratores": [
+		"locadora",
+		"garagem",
+		"seguro",
+		"pneu",
+		"gasolina",
+		"radar"
+	]
+}

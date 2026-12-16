@@ -1,0 +1,16 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Fala, {nome}! Hoje o cliente é dono de academia.
+Ana: O Bruno já se matriculou em quatro academias.
+Bruno: E fui em todas! ...Na primeira semana.
+Ana: Ele paga o plano anual pra se motivar. Quem fica motivada é a academia.
+- Eu também pago e não vou.
+	Bruno: Tá vendo, Ana? Somos muitos!
+	Ana: Isso não é o argumento que vocês acham que é.
+- Bruno, bora treinar junto?
+	Bruno: Bora! Segunda-feira. Qual segunda, eu vejo depois.
+Bruno: O cara fala rápido que nem quem tomou três pré-treinos.
+Ana: Eu tomei três cafés. Dá no mesmo.
+leave Ana
+leave Bruno

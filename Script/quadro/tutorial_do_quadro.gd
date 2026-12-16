@@ -10,12 +10,22 @@ extends Node
 ##   # espera: bloco_criado atributo     (criou um bloco desse tipo)
 ##   # espera: bloco_nomeado entidade    (deu nome a um bloco desse tipo)
 ##   # espera: blocos_ligados atributo   (ligou dois blocos, um deles desse tipo)
+##   # espera: bloco_marcado chave       (marcou C num bloco; vale também um tipo de bloco)
+##   # espera: cardinalidade_trocada     (escolheu a cardinalidade de uma linha: clique ou clique
+##                                        direito na caixa, ou o menu radial do duplo clique)
+##   # espera: papel_definido            (soltou uma palavra numa linha: o papel)
 ##   # espera: verificado                (apertou Verificar)
 ##
-## O tipo é opcional: entidade, relacionamento, atributo, especializacao ou
-## agregacao. Depois do último "# espera:", as falas que sobram encerram o
+## O tipo é opcional: entidade, relacionamento, atributo, especializacao, uniao ou
+## agregacao; no bloco_marcado, também a marca (MARCAS: chave, parcial, derivado,
+## multivalorado, fraca, completude, disjuncao). Depois do último "# espera:", as falas que sobram encerram o
 ## tutorial. Enquanto uma fala está na tela, o quadro não responde; entre as
 ## falas, sim. As falas podem usar {nome} (dialogos.gd).
+##
+## A cardinalidade_trocada do arquivo espera o cardinalidade_definida do quadro: o
+## clique na caixa só conta depois de ver que não virou duplo clique, e o menu radial
+## só conta escolhido e já fechado (fechado sem escolher, a Ana continua esperando).
+## Nenhuma fala começa com o menu radial aberto.
 ##
 ## Cada passo vira uma timeline (DialogicTimeline.from_text). No fim dela,
 ## [signal] avisa que acabou e o tutorial encerra a timeline sem a animação de
@@ -39,11 +49,16 @@ const FIM_DAS_FALAS := "fim_das_falas_do_tutorial"
 ## planta, e os Enter que sobraram da conversa não pulam as falas da Ana.
 const PAUSA_DEPOIS_DA_CONVERSA := 0.6
 const MARCA_DE_ESPERA := "# espera:"
-const SINAIS := ["bloco_criado", "bloco_nomeado", "blocos_ligados", "verificado"]
+const SINAIS := ["bloco_criado", "bloco_nomeado", "blocos_ligados", "bloco_marcado", "cardinalidade_trocada",
+		"papel_definido", "verificado"]
 const TIPOS := {
 	"entidade": "entidades", "relacionamento": "relacionamentos", "atributo": "atributos",
-	"especializacao": "especializacoes", "agregacao": "agregacoes",
+	"especializacao": "especializacoes", "uniao": "unioes", "agregacao": "agregacoes",
 }
+## Sinal do arquivo -> sinal do quadro que o tutorial espera de fato (os outros são o mesmo).
+const SINAL_NO_QUADRO := {"cardinalidade_trocada": "cardinalidade_definida"}
+## Marcas do bloco_marcado (as de bloco.gd, MARCAS_POR_TIPO).
+const MARCAS := ["chave", "parcial", "derivado", "multivalorado", "fraca", "completude", "disjuncao"]
 
 var quadro: Node2D
 var passo := -1
@@ -88,12 +103,13 @@ func comecar(o_quadro: Node2D, caminho: String) -> void:
 	queue_free()
 
 
-## Espera o sinal do quadro; com `tipo`, só vale se envolver um bloco desse tipo.
+## Espera o sinal do quadro; com `tipo`, só vale se envolver um bloco desse tipo
+## (ou, no bloco_marcado, se a marca for essa).
 func _esperar(sinal: String, tipo: String) -> void:
 	while true:
-		var recebido = await Signal(quadro, sinal)
+		var recebido = await Signal(quadro, SINAL_NO_QUADRO.get(sinal, sinal))
 		var argumentos: Array = recebido if recebido is Array else [recebido]
-		if tipo == "" or argumentos.any(func(a): return a is Node and a.get("tipo_objeto") == tipo):
+		if tipo == "" or argumentos.any(func(a): return (a is Node and a.get("tipo_objeto") == tipo) or (a is String and a == tipo)):
 			return
 
 
@@ -106,6 +122,8 @@ func _tem_fala(texto: String) -> bool:
 
 
 func _falar(texto: String) -> void:
+	while quadro.has_node("MenuDeCardinalidade"):  # a fala espera o menu radial sumir
+		await _esperar_um_quadro()
 	var timeline := DialogicTimeline.new()
 	timeline.from_text(texto + "\n[signal arg=\"%s\"]" % FIM_DAS_FALAS)
 	Dialogos.preparar()

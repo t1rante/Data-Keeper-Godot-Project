@@ -1,0 +1,185 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Transportadora",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/transportadora/conversa.dtl (prática final). A viagem junta motorista, caminhão e rota (ternário) numa data; é ela que leva as encomendas, então é uma agregação em volta do ternário, com chave composta (as três entidades e a data, com P). O cliente que envia é uma pessoa ou uma empresa: união. Toda entidade precisa de chave; o cliente herda a de quem ele for.",
+		"entidades": [
+			{
+				"nome": "motorista",
+				"atributos": [
+					{
+						"nome": "CNH",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada motorista; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "caminhão",
+				"atributos": [
+					{
+						"nome": "placa",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada caminhão; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "modelo"
+					}
+				]
+			},
+			{
+				"nome": "rota",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada rota; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "origem"
+					},
+					{
+						"nome": "destino"
+					}
+				]
+			},
+			{
+				"nome": "encomenda",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada encomenda; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "peso"
+					}
+				]
+			},
+			{
+				"nome": "pessoa",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada pessoa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "empresa",
+				"atributos": [
+					{
+						"nome": "CNPJ",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada empresa; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "cliente",
+				"descricao": "Categoria (união): é uma pessoa ou uma empresa.",
+				"atributos": []
+			}
+		],
+		"relacionamentos": [
+			{
+				"id": "R1",
+				"nome": "percorre",
+				"descricao": "Ternário: o motorista, com o caminhão, percorre a rota.",
+				"participantes": [
+					{
+						"nome": "motorista",
+						"cardinalidade": "N"
+					},
+					{
+						"nome": "caminhão",
+						"cardinalidade": "N"
+					},
+					{
+						"nome": "rota",
+						"cardinalidade": "N"
+					}
+				],
+				"sinonimos": [
+					"viagem"
+				]
+			},
+			{
+				"id": "R2",
+				"nome": "leva",
+				"descricao": "A viagem (agregação) leva as encomendas.",
+				"participantes": [
+					{
+						"nome": "viagem",
+						"cardinalidade": "(1,1)"
+					},
+					{
+						"nome": "encomenda",
+						"cardinalidade": "(1,N)"
+					}
+				]
+			},
+			{
+				"nome": "envia",
+				"sinonimos": [
+					"manda"
+				],
+				"id": "R3",
+				"entidadeOrigem": {
+					"nome": "cliente",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "encomenda",
+					"cardinalidade": "(1,N)"
+				}
+			}
+		],
+		"agregacoes": [
+			{
+				"nome": "viagem",
+				"relacionamento": "R1",
+				"chave": "composta",
+				"atributos": [
+					{
+						"nome": "data",
+						"chaveParcial": true,
+						"descricao": "Parte da chave: com motorista, caminhão e rota, diz qual viagem é."
+					}
+				],
+				"descricao": "Chave composta (P): motorista + caminhão + rota + data."
+			}
+		],
+		"unioes": [
+			{
+				"categoria": {
+					"nome": "cliente"
+				},
+				"superclasses": [
+					{
+						"nome": "pessoa"
+					},
+					{
+						"nome": "empresa"
+					}
+				]
+			}
+		]
+	}
+}

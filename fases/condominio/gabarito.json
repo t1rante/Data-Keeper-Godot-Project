@@ -1,0 +1,85 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Condomínio",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/condominio/conversa.dtl (dia 3: o mínimo da cardinalidade, ou participação, e o 1 para 1). Tem apartamento vazio (perto do morador, (0,N)); todo morador mora em exatamente um apartamento (perto do apartamento, (1,1)). Nem todo apartamento tem vaga e ninguém tem duas (perto da vaga, (0,1)); toda vaga é de um apartamento (perto do apartamento, (1,1)). Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "apartamento",
+				"atributos": [
+					{
+						"nome": "número",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada apartamento; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "andar"
+					}
+				]
+			},
+			{
+				"nome": "morador",
+				"atributos": [
+					{
+						"nome": "CPF",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada morador; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			},
+			{
+				"nome": "vaga",
+				"atributos": [
+					{
+						"nome": "número",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada vaga; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "mora",
+				"sinonimos": [
+					"mora em",
+					"reside",
+					"tem",
+					"possui"
+				],
+				"id": "R1",
+				"descricao": "Perto do morador: quantos moradores cada apartamento tem (0 a N: tem apartamento vazio). Perto do apartamento: em quantos apartamentos cada morador mora (exatamente 1).",
+				"entidadeOrigem": {
+					"nome": "morador",
+					"cardinalidade": "(0,N)"
+				},
+				"entidadeDestino": {
+					"nome": "apartamento",
+					"cardinalidade": "(1,1)"
+				}
+			},
+			{
+				"nome": "tem",
+				"sinonimos": [
+					"possui"
+				],
+				"id": "R2",
+				"descricao": "1 para 1. Perto da vaga: quantas vagas cada apartamento tem (0 ou 1). Perto do apartamento: de quantos apartamentos é cada vaga (exatamente 1).",
+				"entidadeOrigem": {
+					"nome": "apartamento",
+					"cardinalidade": "(1,1)"
+				},
+				"entidadeDestino": {
+					"nome": "vaga",
+					"cardinalidade": "(0,1)"
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,6 @@
+# Tutorial do congresso: a Ana explica a agregação com chave própria.
+Ana: De novo uma agregação. Hoje a pergunta é a chave.
+Ana: Na produtora, as chaves das duas entidades já diziam qual era. Às vezes, não\: a agregação tem um atributo próprio que sozinho já diz qual é.
+Ana: Aí ela ganha chave própria\: liga esse atributo na agregação, seleciona e aperta C.
+# espera: bloco_marcado chave
+Ana: Isso. O que é do par fica na agregação, e o que se liga ao par liga nela, não numa das entidades.

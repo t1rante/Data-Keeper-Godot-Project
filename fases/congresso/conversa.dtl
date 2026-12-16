@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Organizador rightmost
+Organizador: Opa! Sou da organização do Congresso Bit a Bit. Três dias, oito eventos e um café que acaba às nove da manhã.
+Organizador: Preciso controlar as inscrições e os minicursos que cada inscrito escolhe.
+label perguntas_do_congresso
+- Como funcionam as inscrições? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Organizador: O participante se inscreve nos eventos\: a Trilha de Dados, o Hackathon... Uma pessoa se inscreve em vários eventos, e cada evento tem centenas de inscritos.
+	jump perguntas_do_congresso
+- Como vocês identificam uma inscrição? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Organizador: Toda inscrição ganha um número, impresso no crachá. Com o número eu acho a inscrição na hora, sem precisar saber quem é nem qual evento.
+	jump perguntas_do_congresso
+- O que mais fica guardado da inscrição? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Organizador: A data em que a pessoa se inscreveu.
+	jump perguntas_do_congresso
+- Como funcionam os minicursos? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Organizador: Com a inscrição feita, a pessoa escolhe os minicursos. Quem escolhe é a inscrição, não a pessoa\: se ela estiver em dois eventos, escolhe minicursos diferentes em cada inscrição. Cada inscrição escolhe vários, e cada minicurso tem várias inscrições. Mas ninguém é obrigado a escolher, e tem minicurso que ninguém escolheu ainda. Do minicurso, o código, o título e o número de vagas.
+	jump perguntas_do_congresso
+- E do participante e do evento? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Organizador: Do participante, o CPF e o nome. Do evento, o código, o nome e o ano.
+	jump perguntas_do_congresso
+- Já tenho tudo.
+Organizador: Valeu! Passa no estande depois, que eu te arrumo um crachá. E chega antes das nove, que o café acaba.

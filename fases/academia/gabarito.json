@@ -1,0 +1,85 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Academia",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/academia/conversa.dtl (dia 4: atributo composto, multivalorado e derivado). Endereço é composto (rua, bairro, cidade), telefone é multivalorado e idade é derivada da data de nascimento. Cada aluno assina um plano; cada plano tem vários alunos. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "aluno",
+				"atributos": [
+					{
+						"nome": "matrícula",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada aluno; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "endereço",
+						"componentes": [
+							{
+								"nome": "rua"
+							},
+							{
+								"nome": "bairro"
+							},
+							{
+								"nome": "cidade"
+							}
+						],
+						"descricao": "Composto: o cliente quer rua, bairro e cidade separados."
+					},
+					{
+						"nome": "telefone",
+						"multivalorado": true,
+						"descricao": "Multivalorado: aluno com vários telefones."
+					},
+					{
+						"nome": "data de nascimento"
+					},
+					{
+						"nome": "idade",
+						"derivado": true,
+						"descricao": "Derivado: sai da data de nascimento."
+					}
+				]
+			},
+			{
+				"nome": "plano",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada plano; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "mensalidade"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "assina",
+				"sinonimos": [
+					"contrata"
+				],
+				"id": "R1",
+				"entidadeOrigem": {
+					"nome": "aluno",
+					"cardinalidade": "(0,N)"
+				},
+				"entidadeDestino": {
+					"nome": "plano",
+					"cardinalidade": "(1,1)"
+				}
+			}
+		]
+	}
+}

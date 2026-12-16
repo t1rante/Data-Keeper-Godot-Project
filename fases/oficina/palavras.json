@@ -1,0 +1,35 @@
+{
+	"problema": "Oficina mecânica",
+	"descricao": "Banco de palavras da conversa fases/oficina/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"CNPJ",
+		"placa"
+	],
+	"palavras": [
+		"pessoa",
+		"empresa",
+		"proprietário",
+		"dono",
+		"veículo",
+		"possui",
+		"tem",
+		"nome",
+		"modelo"
+	],
+	"extras": [
+		"telefone",
+		"ano",
+		"cor"
+	],
+	"distratores": [
+		"oficina",
+		"mecânico",
+		"cliente",
+		"peça",
+		"pneu",
+		"motor"
+	]
+}

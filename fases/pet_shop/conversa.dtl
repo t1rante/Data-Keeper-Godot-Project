@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Dona_do_pet_shop rightmost
+Dona_do_pet_shop: Oi, oi! Desculpa o pelo na roupa, acabei de dar banho num são-bernardo.
+Dona_do_pet_shop: Sou a dona do Pet Shop Patas Felizes. Preciso cadastrar os donos, os bichinhos e os serviços que a gente faz\: banho, tosa, hidratação...
+label perguntas_do_pet_shop
+- Os pets têm algum número, tipo microchip? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Dona_do_pet_shop: Quase nenhum tem. A gente chama pelo nome e pelo dono\: é o Rex da dona Cida, a Mel do seu Jorge.
+	jump perguntas_do_pet_shop
+- Dois pets podem ter o mesmo nome? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Dona_do_pet_shop: Ih, tem uns dez Thor aqui! Mas do mesmo dono, nunca. Ninguém põe o mesmo nome em dois bichos. Então o nome junto com o dono já diz qual é.
+	jump perguntas_do_pet_shop
+- Pode ter pet cadastrado sem dono? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Dona_do_pet_shop: Não. O pet só existe aqui por causa do dono. Se o dono sai do cadastro, os bichos dele saem junto. E dono sem bicho eu nem cadastro\: só entra quem traz pet.
+	jump perguntas_do_pet_shop
+- O que vocês guardam do pet e do dono? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Dona_do_pet_shop: Do pet, o nome, a espécie e a raça, que shampoo de gato é outro. Do dono, o CPF, o nome e o telefone, pra avisar quando o banho acaba.
+	jump perguntas_do_pet_shop
+- Como funcionam os serviços? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Dona_do_pet_shop: Cada serviço tem um código, o nome e o preço. Um pet recebe vários serviços, e cada serviço é feito em um monte de pets. E eu anoto a data da última vez que cada bicho fez cada serviço, pra saber quando chamar de novo.
+	jump perguntas_do_pet_shop
+- Acho que já sei como montar.
+Dona_do_pet_shop: Que bom! O Thor agradece. Os dez.

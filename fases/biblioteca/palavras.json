@@ -2,6 +2,11 @@
 	"problema": "Biblioteca",
 	"descricao": "Banco de palavras da conversa fases/biblioteca/conversa.dtl. O gabarito é o gabarito.json desta mesma pasta.",
 	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"ISBN",
+		"CPF"
+	],
 	"palavras": [
 		"livro",
 		"autor",
@@ -17,9 +22,7 @@
 	],
 	"extras": [
 		"título",
-		"ISBN",
 		"nome",
-		"CPF",
 		"telefone"
 	],
 	"distratores": [

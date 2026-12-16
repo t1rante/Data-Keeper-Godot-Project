@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Projeto PIBIC"
 run/main_scene="uid://cqshtl5p51k4u"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://Sprites/icon.svg"
+config/icon="res://assets/icone.svg"
 
 [autoload]
 
@@ -29,20 +29,76 @@ directories/dch_directory={
 "Ana": "res://Timeline/Character/Ana.dch",
 "Bibliotecario": "res://Timeline/Character/Bibliotecario.dch",
 "Bruno": "res://Timeline/Character/Bruno.dch",
+"Ceo_da_startup": "res://Timeline/Character/Ceo_da_startup.dch",
+"Corretora": "res://Timeline/Character/Corretora.dch",
+"Diretora_do_hospital": "res://Timeline/Character/Diretora_do_hospital.dch",
+"Dona_da_transportadora": "res://Timeline/Character/Dona_da_transportadora.dch",
+"Dona_do_pet_shop": "res://Timeline/Character/Dona_do_pet_shop.dch",
+"Dono_da_locadora": "res://Timeline/Character/Dono_da_locadora.dch",
+"Gerente_do_hotel": "res://Timeline/Character/Gerente_do_hotel.dch",
+"Instrutor": "res://Timeline/Character/Instrutor.dch",
 "Loja_de_roupa": "res://Timeline/Character/Loja_de_roupa.dch",
+"Mecanico": "res://Timeline/Character/Mecanico.dch",
 "Médico": "res://Timeline/Character/Médico.dch",
-"Player": "res://Timeline/Character/Player.dch"
+"Organizador": "res://Timeline/Character/Organizador.dch",
+"Personal": "res://Timeline/Character/Personal.dch",
+"Player": "res://Timeline/Character/Player.dch",
+"Produtora": "res://Timeline/Character/Produtora.dch",
+"Professora_de_danca": "res://Timeline/Character/Professora_de_danca.dch",
+"Sindica": "res://Timeline/Character/Sindica.dch"
 }
 directories/dtl_directory={
+"academia/conversa": "res://fases/academia/conversa.dtl",
+"academia/escritorio": "res://fases/academia/escritorio.dtl",
+"academia/tutorial": "res://fases/academia/tutorial.dtl",
+"autoescola/conversa": "res://fases/autoescola/conversa.dtl",
+"autoescola/escritorio": "res://fases/autoescola/escritorio.dtl",
+"autoescola/tutorial": "res://fases/autoescola/tutorial.dtl",
 "biblioteca/conversa": "res://fases/biblioteca/conversa.dtl",
 "biblioteca/escritorio": "res://fases/biblioteca/escritorio.dtl",
 "biblioteca/tutorial": "res://fases/biblioteca/tutorial.dtl",
 "clinica/conversa": "res://fases/clinica/conversa.dtl",
 "clinica/escritorio": "res://fases/clinica/escritorio.dtl",
 "clinica/tutorial": "res://fases/clinica/tutorial.dtl",
-"conversa": "res://fases/loja_de_roupa/conversa.dtl",
-"escritorio": "res://fases/loja_de_roupa/escritorio.dtl",
-"tutorial": "res://fases/loja_de_roupa/tutorial.dtl"
+"condominio/conversa": "res://fases/condominio/conversa.dtl",
+"condominio/escritorio": "res://fases/condominio/escritorio.dtl",
+"condominio/tutorial": "res://fases/condominio/tutorial.dtl",
+"congresso/conversa": "res://fases/congresso/conversa.dtl",
+"congresso/escritorio": "res://fases/congresso/escritorio.dtl",
+"congresso/tutorial": "res://fases/congresso/tutorial.dtl",
+"conversa": "res://fases/pet_shop/conversa.dtl",
+"escola_de_danca/conversa": "res://fases/escola_de_danca/conversa.dtl",
+"escola_de_danca/escritorio": "res://fases/escola_de_danca/escritorio.dtl",
+"escola_de_danca/tutorial": "res://fases/escola_de_danca/tutorial.dtl",
+"escritorio": "res://fases/pet_shop/escritorio.dtl",
+"hospital/conversa": "res://fases/hospital/conversa.dtl",
+"hospital/escritorio": "res://fases/hospital/escritorio.dtl",
+"hospital/tutorial": "res://fases/hospital/tutorial.dtl",
+"hotel/conversa": "res://fases/hotel/conversa.dtl",
+"hotel/escritorio": "res://fases/hotel/escritorio.dtl",
+"hotel/tutorial": "res://fases/hotel/tutorial.dtl",
+"imobiliaria/conversa": "res://fases/imobiliaria/conversa.dtl",
+"imobiliaria/escritorio": "res://fases/imobiliaria/escritorio.dtl",
+"imobiliaria/tutorial": "res://fases/imobiliaria/tutorial.dtl",
+"locadora/conversa": "res://fases/locadora/conversa.dtl",
+"locadora/escritorio": "res://fases/locadora/escritorio.dtl",
+"locadora/tutorial": "res://fases/locadora/tutorial.dtl",
+"loja_de_roupa/conversa": "res://fases/loja_de_roupa/conversa.dtl",
+"loja_de_roupa/escritorio": "res://fases/loja_de_roupa/escritorio.dtl",
+"loja_de_roupa/tutorial": "res://fases/loja_de_roupa/tutorial.dtl",
+"oficina/conversa": "res://fases/oficina/conversa.dtl",
+"oficina/escritorio": "res://fases/oficina/escritorio.dtl",
+"oficina/tutorial": "res://fases/oficina/tutorial.dtl",
+"produtora/conversa": "res://fases/produtora/conversa.dtl",
+"produtora/escritorio": "res://fases/produtora/escritorio.dtl",
+"produtora/tutorial": "res://fases/produtora/tutorial.dtl",
+"startup/conversa": "res://fases/startup/conversa.dtl",
+"startup/escritorio": "res://fases/startup/escritorio.dtl",
+"startup/tutorial": "res://fases/startup/tutorial.dtl",
+"transportadora/conversa": "res://fases/transportadora/conversa.dtl",
+"transportadora/escritorio": "res://fases/transportadora/escritorio.dtl",
+"transportadora/tutorial": "res://fases/transportadora/tutorial.dtl",
+"tutorial": "res://fases/pet_shop/tutorial.dtl"
 }
 layout/style_directory={}
 variables={
@@ -61,11 +117,17 @@ variables={
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/interface/tema_pixel.tres"
 
 [input]
 

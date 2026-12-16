@@ -1,0 +1,27 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Gerente_do_hotel rightmost
+Gerente_do_hotel: Bem-vindo ao Hotel Mirante. Sou a gerente. Preciso trocar o livro de reservas por um sistema de verdade.
+label perguntas_do_hotel
+- O que vocês guardam de cada hóspede? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Gerente_do_hotel: O CPF, o nome, o endereço e o telefone. Do endereço eu quero a rua, a cidade e o país separados, que tem muito turista.
+	jump perguntas_do_hotel
+- Cada hóspede deixa um telefone só? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Gerente_do_hotel: Não, vários\: o celular, o do trabalho, o de casa. Guardo todos.
+	jump perguntas_do_hotel
+- Como funcionam as reservas? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Gerente_do_hotel: O hóspede reserva um ou mais quartos, e cada quarto é reservado por muita gente ao longo do ano. Só entra no cadastro quem fez pelo menos uma reserva. Já quarto, tem uns no último andar que ninguém nunca reservou.
+	jump perguntas_do_hotel
+- O que fica guardado de cada reserva? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Gerente_do_hotel: A data de entrada e a data de saída. E o número de noites, mas esse ninguém digita\: sai das duas datas.
+	jump perguntas_do_hotel
+- E de cada quarto? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Gerente_do_hotel: O número, o andar e o valor da diária.
+	jump perguntas_do_hotel
+- Pode deixar comigo.
+Gerente_do_hotel: Perfeito. O café da manhã é por nossa conta.

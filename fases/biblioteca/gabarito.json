@@ -2,7 +2,7 @@
 	"diagrama": {
 		"nome": "Modelo Entidade-Relacionamento - Biblioteca",
 		"versao": "1.0",
-		"descricao": "Gabarito do diálogo fases/biblioteca/conversa.dtl: livros, autores e clientes; um livro pode ter mais de um autor; um cliente pega vários livros emprestados; o empréstimo guarda a data, a previsão de devolução e a data em que o livro voltou. Atributos opcionais não valem ponto nem descontam.",
+		"descricao": "Gabarito do diálogo fases/biblioteca/conversa.dtl: livros, autores e clientes; um livro pode ter mais de um autor; um cliente pega vários livros emprestados; o empréstimo guarda a data, a previsão de devolução e a data em que o livro voltou. Atributos opcionais não valem ponto nem descontam. Toda entidade precisa de chave (o corretor aceita qualquer uma que não dê para provar que se repete; ver COMO_ESCREVER_GABARITOS.md).",
 		"entidades": [
 			{
 				"nome": "livro",
@@ -13,7 +13,8 @@
 					},
 					{
 						"nome": "ISBN",
-						"opcional": true
+						"opcional": true,
+						"chavePrimaria": true
 					}
 				],
 				"id": "1"
@@ -37,7 +38,8 @@
 					},
 					{
 						"nome": "CPF",
-						"opcional": true
+						"opcional": true,
+						"chavePrimaria": true
 					},
 					{
 						"nome": "telefone",
@@ -104,7 +106,8 @@
 						},
 						{
 							"nome": "ISBN",
-							"opcional": true
+							"opcional": true,
+							"chavePrimaria": true
 						}
 					]
 				},
@@ -126,7 +129,8 @@
 						},
 						{
 							"nome": "CPF",
-							"opcional": true
+							"opcional": true,
+							"chavePrimaria": true
 						},
 						{
 							"nome": "telefone",

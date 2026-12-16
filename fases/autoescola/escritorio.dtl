@@ -1,0 +1,14 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Bruno leftmost
+join Ana rightmost
+Bruno: Fala, {nome}! Hoje é autoescola. Eu passei na terceira tentativa, mas não conta pra ninguém.
+Ana: Todo mundo sabe, Bruno. Você conta toda semana.
+Bruno: A primeira não valeu. O cone tava torto.
+Ana: O cone tava parado. Quem tava torto era você.
+- E a segunda?
+	Bruno: Na segunda o examinador era muito exigente.
+	Ana: Ele exigiu que você parasse no sinal vermelho.
+- Terceira vez é a que vale.
+	Bruno: Exatamente! Persistência, mermão.
+leave Ana
+leave Bruno

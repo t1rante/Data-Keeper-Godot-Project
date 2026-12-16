@@ -1,4 +1,4 @@
-[background arg="res://Sprites/Fundo/Escritorio_dentro2.png" fade="0.0"]
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
 join Bruno leftmost
 Bruno: Coé, {nome}! Bem-vindo ao primeiro dia, mermão! Eu sou o Bruno, supervisor dessa galera aqui.
 Player: Valeu, Bruno! Tô um pouco nervoso.
@@ -13,8 +13,8 @@ Ana: Ana. Eu programo. Quer café? É preto, igual à minha alma.
 - Tem com leite?
 	Ana: Tem. Na padaria da esquina.
 Bruno: Ó, papo reto antes do cliente chegar.
-Bruno: Sabe, {nome}, muitas vezes a gente acaba esquecendo que os nossos clientes não programam. Faz parte do nosso trabalho entender o que eles querem dizer por trás das palavras deles, saca?
-Bruno: Então eles não vão falar sempre tudo o que a gente precisa. Corre atrás! Tenta conversar com eles e entender tudo o que você precisa antes de botar a mão na massa!
+Bruno: Cliente não programa, {nome}. Ele fala "quero um sisteminha" e acha que explicou tudo.
+Bruno: O trabalho é perguntar até entender. Sem vergonha nenhuma.
 Ana: Tradução: pergunta. Cliente não lê mente. Você também não.
 Bruno: Ih, alá, chegou! A dona da loja de roupas. Vai lá, campeão!
 leave Ana

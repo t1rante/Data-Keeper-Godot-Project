@@ -1,0 +1,75 @@
+{
+	"diagrama": {
+		"nome": "Modelo Entidade-Relacionamento - Startup",
+		"versao": "1.0",
+		"descricao": "Gabarito de fases/startup/conversa.dtl (dia 6: autorrelacionamento e papéis). Funcionário chefia funcionário: o mesmo losango ligado duas vezes ao funcionário, uma linha com o papel 'chefe' e outra com 'subordinado'. Perto do chefe, (0,1): cada um tem no máximo um chefe e o CEO não tem; perto do subordinado, (0,N): a maioria não chefia ninguém. Toda entidade precisa de chave.",
+		"entidades": [
+			{
+				"nome": "funcionário",
+				"atributos": [
+					{
+						"nome": "matrícula",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada funcionário; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					},
+					{
+						"nome": "cargo"
+					}
+				]
+			},
+			{
+				"nome": "projeto",
+				"atributos": [
+					{
+						"nome": "código",
+						"opcional": true,
+						"chavePrimaria": true,
+						"descricao": "Identifica cada projeto; é só um exemplo de chave: qualquer atributo que identifique vale (o 'id' do banco também)."
+					},
+					{
+						"nome": "nome"
+					}
+				]
+			}
+		],
+		"relacionamentos": [
+			{
+				"nome": "chefia",
+				"sinonimos": [
+					"lidera"
+				],
+				"id": "R1",
+				"descricao": "Autorrelacionamento. Perto do chefe: quantos chefes cada subordinado tem (0 a 1). Perto do subordinado: quantos subordinados cada chefe tem (0 a N).",
+				"entidadeOrigem": {
+					"nome": "funcionário",
+					"cardinalidade": "(0,1)",
+					"papel": "chefe"
+				},
+				"entidadeDestino": {
+					"nome": "funcionário",
+					"cardinalidade": "(0,N)",
+					"papel": "subordinado"
+				}
+			},
+			{
+				"nome": "participa",
+				"sinonimos": [
+					"trabalha em"
+				],
+				"id": "R2",
+				"entidadeOrigem": {
+					"nome": "funcionário",
+					"cardinalidade": "(1,N)"
+				},
+				"entidadeDestino": {
+					"nome": "projeto",
+					"cardinalidade": "(0,N)"
+				}
+			}
+		]
+	}
+}

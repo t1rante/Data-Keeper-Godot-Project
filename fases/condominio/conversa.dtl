@@ -1,0 +1,29 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Sindica rightmost
+Sindica: Bom dia, meu querido! Sou a síndica do Edifício Primavera, faz vinte anos.
+Sindica: Preciso de um cadastro decente\: os apartamentos, quem mora em cada um e as vagas da garagem. Hoje é tudo num caderno, e o caderno molhou.
+label perguntas_do_condominio
+- Todo apartamento tem alguém morando? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Sindica: Não! Tem apartamento vazio, esperando inquilino. O 204 está fechado desde o carnaval.
+	jump perguntas_do_condominio
+- Um apartamento pode ter vários moradores? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Sindica: Claro, família inteira! O 302 tem cinco pessoas e um papagaio. O papagaio não precisa cadastrar.
+	jump perguntas_do_condominio
+- Um morador pode estar em mais de um apartamento? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Sindica: Não, cada morador mora num apartamento só. E só entra no cadastro quem mora aqui, então todo morador tem o apartamento dele.
+	jump perguntas_do_condominio
+- Todo apartamento tem vaga na garagem? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Sindica: Nem todos. Uns têm uma vaga, outros nenhuma. Duas, ninguém tem\: a garagem é pequena e a confusão é grande.
+	jump perguntas_do_condominio
+- Pode ter vaga sem apartamento? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Sindica: Não pode. Cada vaga é de um apartamento, está até na escritura. E cada vaga tem o número pintado no chão.
+	jump perguntas_do_condominio
+- Já entendi o principal.
+Sindica: Ah, e do apartamento eu preciso do número e do andar. Do morador, do nome e do CPF.
+Sindica: Capricha, viu? Se ficar bom, eu faço um bolo pra vocês.

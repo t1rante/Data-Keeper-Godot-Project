@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Dona_da_transportadora rightmost
+Dona_da_transportadora: Fala! Transportadora Estrada Boa. Vinte caminhões, trinta motoristas e um monte de encomenda pra todo canto.
+Dona_da_transportadora: Preciso saber cada viagem e o que foi em cada uma.
+label perguntas_da_transportadora
+- O que é uma viagem para vocês? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Dona_da_transportadora: É um motorista que percorre uma rota num caminhão. Os três juntos. Cada motorista dirige vários caminhões, em várias rotas, e por aí vai.
+	jump perguntas_da_transportadora
+- Como vocês sabem qual viagem é qual? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Dona_da_transportadora: O mesmo motorista faz a mesma rota com o mesmo caminhão toda semana. O que separa uma viagem da outra é a data.
+	jump perguntas_da_transportadora
+- O que vai em cada viagem? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Dona_da_transportadora: As encomendas. Cada encomenda vai numa viagem só, e cada viagem leva várias. Da encomenda, o código e o peso.
+	jump perguntas_da_transportadora
+- Quem manda as encomendas? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Dona_da_transportadora: O cliente. Às vezes é uma pessoa, às vezes uma empresa, e uma não tem nada a ver com a outra\: pessoa tem CPF e nome, empresa tem CNPJ e nome. Cada encomenda é de um cliente, e um cliente manda várias.
+	jump perguntas_da_transportadora
+- E do motorista, do caminhão e da rota? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Dona_da_transportadora: Do motorista, a CNH e o nome. Do caminhão, a placa e o modelo. Da rota, o código, a origem e o destino.
+	jump perguntas_da_transportadora
+- Pode deixar.
+Dona_da_transportadora: Boa! Manda o diagrama que eu ponho na parede do galpão.

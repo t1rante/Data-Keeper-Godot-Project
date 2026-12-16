@@ -1,0 +1,7 @@
+# Tutorial do dia 6: a Ana explica autorrelacionamento e papéis.
+Ana: Hoje a entidade se relaciona com ela mesma. Disciplina que é pré-requisito de disciplina, por exemplo. Isso é autorrelacionamento.
+Ana: É um losango só, ligado duas vezes na mesma entidade\: seleciona a entidade e clica no losango, depois faz de novo. As duas linhas viram curvas.
+Ana: Cada linha é um papel, o que a entidade é naquela ponta\: na disciplina, uma ponta é o pré-requisito e a outra é a que depende dele. Arrasta a palavra do banco até a linha.
+# espera: papel_definido
+Ana: Isso. Agora a outra linha. E a cardinalidade vai em cada uma, pensando no papel.
+Ana: Perto de cada papel\: quantos desse papel cada um do outro papel tem? E o mínimo\: tem alguém que fica sem?

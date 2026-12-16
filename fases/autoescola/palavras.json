@@ -1,0 +1,38 @@
+{
+	"problema": "Autoescola",
+	"descricao": "Banco de palavras da conversa fases/autoescola/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"CPF",
+		"registro",
+		"placa"
+	],
+	"palavras": [
+		"aluno",
+		"instrutor",
+		"carro",
+		"aula",
+		"nome",
+		"modelo",
+		"número de aulas",
+		"data da última aula"
+	],
+	"extras": [
+		"telefone",
+		"ano",
+		"cor"
+	],
+	"distratores": [
+		"autoescola",
+		"Detran",
+		"prova",
+		"volante",
+		"semáforo",
+		"carteira",
+		"horário",
+		"faz",
+		"dá",
+		"usa"
+	]
+}

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dpys46htjrsqi"]
 
-[ext_resource type="Texture2D" uid="uid://bql6y1jt2vxu7" path="res://Sprites/Fundo/Casa_dentro.png" id="1_vadl2"]
+[ext_resource type="Texture2D" uid="uid://bql6y1jt2vxu7" path="res://assets/fundos/Casa_dentro.png" id="1_vadl2"]
 [ext_resource type="Script" uid="uid://ddrvjhpser5gl" path="res://Script/caminho/cena_caminhada.gd" id="2_nribw"]
-[ext_resource type="Texture2D" uid="uid://c3fb2wq45ntgp" path="res://Sprites/Personagens/blonde_man.png" id="2_pcnot"]
+[ext_resource type="Texture2D" uid="uid://c3fb2wq45ntgp" path="res://assets/personagens/protagonista.png" id="2_pcnot"]
 
 [sub_resource type="Animation" id="Animation_08hkd"]
 resource_name = "Andando1"
@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2.53, 4.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(16, -94), Vector2(16, 180), Vector2(-460, 180)]
+"values": [Vector2(27, -157), Vector2(27, 300), Vector2(-767, 300)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -44,7 +44,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(16, -94)]
+"values": [Vector2(27, -157)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -66,7 +66,7 @@ _data = {
 }
 
 [node name="Casa" type="Node2D" unique_id=1064564775]
-position = Vector2(518, 317)
+position = Vector2(863, 528)
 script = ExtResource("2_nribw")
 animacao = &"Andando1"
 proxima_cena = "res://Cenas/caminho/quintal.tscn"
@@ -74,14 +74,14 @@ piso = "madeira"
 
 [node name="Fundo" type="Sprite2D" parent="." unique_id=1077592767]
 texture_filter = 1
-position = Vector2(62.5, 8.499989)
-scale = Vector2(2.7801933, 3.7941172)
+position = Vector2(104, 14)
+scale = Vector2(5, 6)
 texture = ExtResource("1_vadl2")
 
 [node name="Player" type="Sprite2D" parent="." unique_id=2144009286]
 texture_filter = 1
-position = Vector2(16, -94)
-scale = Vector2(8, 8)
+position = Vector2(27, -157)
+scale = Vector2(13, 13)
 texture = ExtResource("2_pcnot")
 hframes = 4
 vframes = 8

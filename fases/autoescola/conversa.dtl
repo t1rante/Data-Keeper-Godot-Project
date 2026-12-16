@@ -1,0 +1,24 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Instrutor rightmost
+Instrutor: Bom dia! Pode sentar, cinto não precisa. Sou instrutor e dono da Autoescola Vai Que Dá.
+Instrutor: Preciso controlar as aulas práticas. Hoje é tudo numa agenda de papel, e a agenda já foi parar debaixo do banco do carro duas vezes.
+label perguntas_da_autoescola
+- Quem participa de uma aula prática? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Instrutor: Três\: o aluno, o instrutor e o carro. Faltou um, não tem aula. Sem carro é só conversa, e sem aluno é passeio.
+	jump perguntas_da_autoescola
+- O aluno faz aula sempre com o mesmo instrutor e o mesmo carro? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Instrutor: Não. Ele faz várias aulas, às vezes com outro instrutor, às vezes noutro carro. E eu preciso saber qual aluno já saiu com qual instrutor em qual carro. Se alguém amassa o para-choque, eu sei de quem cobrar.
+	jump perguntas_da_autoescola
+- O que fica registrado de cada aula? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Instrutor: De cada trio, aluno, instrutor e carro, eu anoto quantas aulas eles já fizeram juntos e a data da última.
+	jump perguntas_da_autoescola
+- E do aluno, do instrutor e do carro? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Instrutor: Do aluno, o CPF e o nome. Do instrutor, o nome e o registro dele no Detran. Do carro, a placa e o modelo.
+	jump perguntas_da_autoescola
+- Certo, vou montar.
+Instrutor: Combinado. Seta antes de virar, hein!

@@ -1,0 +1,37 @@
+{
+	"problema": "Produtora de shows",
+	"descricao": "Banco de palavras da conversa fases/produtora/conversa.dtl. Os identificadores (fichas azuis) servem de chave; o gabarito é o gabarito.json desta pasta.",
+	"ordem": "alfabetica",
+	"identificadores": [
+		"id",
+		"código",
+		"número de série"
+	],
+	"palavras": [
+		"banda",
+		"festival",
+		"equipamento",
+		"toca em",
+		"usa",
+		"aluga",
+		"apresentação",
+		"nome",
+		"estilo",
+		"cidade",
+		"tipo",
+		"horário"
+	],
+	"extras": [
+		"data",
+		"preço",
+		"telefone"
+	],
+	"distratores": [
+		"produtora",
+		"palco",
+		"ingresso",
+		"público",
+		"microfone",
+		"caixa de som"
+	]
+}

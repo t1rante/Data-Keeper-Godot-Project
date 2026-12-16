@@ -1,0 +1,28 @@
+[background arg="res://assets/fundos/Escritorio_dentro2.png" fade="0.0"]
+join Player leftmost
+join Diretora_do_hospital rightmost
+Diretora_do_hospital: Bom dia. Sou a diretora do Hospital São Lucas. Tenho dez minutos entre uma reunião e uma cirurgia.
+Diretora_do_hospital: Preciso organizar os funcionários e os leitos das alas.
+label perguntas_do_hospital
+- Que tipos de funcionário vocês têm? | [if {perguntou.p1} == false]
+	set {perguntou.p1} = true
+	Diretora_do_hospital: Médicos, enfermeiros e o pessoal administrativo, que não é nem um nem outro. De todo funcionário eu guardo a matrícula e o nome. Do médico, o CRM. Do enfermeiro, o COREN.
+	jump perguntas_do_hospital
+- Alguém pode ser médico e enfermeiro ao mesmo tempo? | [if {perguntou.p2} == false]
+	set {perguntou.p2} = true
+	Diretora_do_hospital: Aqui não. Cada um tem o seu registro e a sua função.
+	jump perguntas_do_hospital
+- Como funciona a residência? | [if {perguntou.p3} == false]
+	set {perguntou.p3} = true
+	Diretora_do_hospital: Todo residente é um médico orientado por um preceptor, que também é médico daqui. Cada residente tem um preceptor só. Um preceptor orienta vários residentes, e a maioria dos médicos não orienta ninguém.
+	jump perguntas_do_hospital
+- Como os leitos são numerados? | [if {perguntou.p4} == false]
+	set {perguntou.p4} = true
+	Diretora_do_hospital: Por ala. Tem leito 3 na ala A e leito 3 na ala B\: o número só diz qual é junto com a ala. Se uma ala fecha, os leitos dela saem do cadastro. Do leito, o número e o tipo. Da ala, o código e o nome.
+	jump perguntas_do_hospital
+- E os enfermeiros, ficam onde? | [if {perguntou.p5} == false]
+	set {perguntou.p5} = true
+	Diretora_do_hospital: Cada enfermeiro trabalha numa ala só, e cada ala tem vários enfermeiros.
+	jump perguntas_do_hospital
+- Obrigado, doutora.
+Diretora_do_hospital: Por nada. Agora, se me dá licença, tenho uma vesícula me esperando.
